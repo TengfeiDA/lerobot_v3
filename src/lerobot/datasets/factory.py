@@ -14,6 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import logging
+from pathlib import Path
 from pprint import pformat
 
 import torch
@@ -24,9 +25,9 @@ from lerobot.configs.train import TrainPipelineConfig
 from lerobot.transforms import ImageTransforms
 from lerobot.utils.constants import ACTION, IMAGENET_STATS, OBS_PREFIX, REWARD
 
+from .anyverse_dataset import AnyverseDataset
 from .dataset_metadata import LeRobotDatasetMetadata
 from .lerobot_dataset import LeRobotDataset
-from .multi_dataset import MultiLeRobotDataset
 from .streaming_dataset import StreamingLeRobotDataset
 
 
@@ -65,17 +66,17 @@ def resolve_delta_timestamps(
     return delta_timestamps
 
 
-def make_dataset(cfg: TrainPipelineConfig) -> LeRobotDataset | MultiLeRobotDataset:
+def make_dataset(cfg: TrainPipelineConfig) -> LeRobotDataset | StreamingLeRobotDataset | AnyverseDataset:
     """Handles the logic of setting up delta timestamps and image transforms before creating a dataset.
 
     Args:
         cfg (TrainPipelineConfig): A TrainPipelineConfig config which contains a DatasetConfig and a PreTrainedConfig.
 
     Raises:
-        NotImplementedError: The MultiLeRobotDataset is currently deactivated.
+        NotImplementedError: If streaming is requested for an Anyverse multi-dataset.
 
     Returns:
-        LeRobotDataset | MultiLeRobotDataset
+        LeRobotDataset | StreamingLeRobotDataset | AnyverseDataset
     """
     image_transforms = (
         ImageTransforms(cfg.dataset.image_transforms) if cfg.dataset.image_transforms.enable else None
@@ -110,22 +111,43 @@ def make_dataset(cfg: TrainPipelineConfig) -> LeRobotDataset | MultiLeRobotDatas
                 tolerance_s=cfg.tolerance_s,
                 return_uint8=True,
             )
-    else:
-        raise NotImplementedError("The MultiLeRobotDataset isn't supported for now.")
-        dataset = MultiLeRobotDataset(
-            cfg.dataset.repo_id,
-            # TODO(aliberts): add proper support for multi dataset
-            # delta_timestamps=delta_timestamps,
+    elif isinstance(cfg.dataset.repo_id, list):
+        if cfg.dataset.streaming:
+            raise NotImplementedError("AnyverseDataset does not support streaming yet.")
+        if cfg.dataset.root is None:
+            raise ValueError("AnyverseDataset requires dataset.root for multi-dataset training.")
+        if cfg.dataset.stats_path is None:
+            raise ValueError("AnyverseDataset requires dataset.stats_path for multi-dataset training.")
+
+        first_repo_id = cfg.dataset.repo_id[0]
+        ds_meta = LeRobotDatasetMetadata(
+            first_repo_id,
+            root=Path(cfg.dataset.root) / first_repo_id,
+            revision=cfg.dataset.revision,
+        )
+        delta_timestamps = resolve_delta_timestamps(cfg.trainable_config, ds_meta)
+        dataset = AnyverseDataset(
+            repo_id_list=cfg.dataset.repo_id,
+            root=cfg.dataset.root,
+            stats_path=cfg.dataset.stats_path,
+            episodes=cfg.dataset.episodes,
+            delta_timestamps=delta_timestamps,
             image_transforms=image_transforms,
+            revision=cfg.dataset.revision,
             video_backend=cfg.dataset.video_backend,
+            return_uint8=True,
+            tolerance_s=cfg.tolerance_s,
         )
         logging.info(
-            "Multiple datasets were provided. Applied the following index mapping to the provided datasets: "
+            "Anyverse datasets were provided. Applied the following index mapping to the provided datasets: "
             f"{pformat(dataset.repo_id_to_index, indent=2)}"
         )
+    else:
+        raise TypeError(f"Unsupported dataset.repo_id type: {type(cfg.dataset.repo_id)}")
 
     if cfg.dataset.use_imagenet_stats:
         for key in dataset.meta.camera_keys:
+            dataset.meta.stats.setdefault(key, {})
             for stats_type, stats in IMAGENET_STATS.items():
                 dataset.meta.stats[key][stats_type] = torch.tensor(stats, dtype=torch.float32)
 

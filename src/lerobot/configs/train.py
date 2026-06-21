@@ -199,8 +199,8 @@ class TrainPipelineConfig(HubMixin):
             train_dir = f"{now:%Y-%m-%d}/{now:%H-%M-%S}_{self.job_name}"
             self.output_dir = Path("outputs/train") / train_dir
 
-        if isinstance(self.dataset.repo_id, list):
-            raise NotImplementedError("LeRobotMultiDataset is not currently implemented.")
+        if isinstance(self.dataset.repo_id, list) and self.dataset.stats_path is None:
+            raise ValueError("AnyverseDataset requires dataset.stats_path for multi-dataset training.")
 
         if not self.use_policy_training_preset and (self.optimizer is None or self.scheduler is None):
             raise ValueError("Optimizer and Scheduler must be set when the policy presets are not used.")
@@ -276,5 +276,13 @@ class TrainPipelineConfig(HubMixin):
                     json.dump(migrated_config, f)
                     config_file = f.name
 
-        with draccus.config_type("json"):
+        config_suffix = Path(config_file).suffix.lower()
+        if config_suffix in (".yaml", ".yml"):
+            config_type = "yaml"
+        elif config_suffix == ".toml":
+            config_type = "toml"
+        else:
+            config_type = "json"
+
+        with draccus.config_type(config_type):
             return draccus.parse(cls, config_file, args=cli_args)

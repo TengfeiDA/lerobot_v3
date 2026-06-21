@@ -50,7 +50,14 @@ def cfg_to_group(
         f"seed:{cfg.seed}",
     ]
     if cfg.dataset is not None:
-        lst.append(f"dataset:{cfg.dataset.repo_id}")
+        repo_id = cfg.dataset.repo_id
+        if isinstance(repo_id, list):
+            # Multi-dataset runs: use job_name instead of str(list) to keep wandb tags /
+            # artifact names short and valid. Full repo_id list remains in wandb.config.
+            dataset_tag = cfg.job_name if cfg.job_name else f"{len(repo_id)}_datasets"
+        else:
+            dataset_tag = repo_id
+        lst.append(f"dataset:{dataset_tag}")
     if cfg.env is not None:
         lst.append(f"env:{cfg.env.type}")
     if truncate_tags:
@@ -70,9 +77,32 @@ def get_wandb_run_id_from_filesystem(log_dir: Path) -> str:
     return wandb_run_id
 
 
-def get_safe_wandb_artifact_name(name: str):
-    """WandB artifacts don't accept ":" or "/" in their name."""
-    return name.replace(":", "_").replace("/", "_")
+WANDB_ARTIFACT_NAME_MAXLEN = 128
+
+
+def get_safe_wandb_artifact_name(name: str, max_length: int = WANDB_ARTIFACT_NAME_MAXLEN) -> str:
+    """WandB artifacts only allow alphanumeric characters, dashes, underscores, and dots."""
+    name = name.replace(":", "_").replace("/", "_")
+    name = re.sub(r"[^\w.\-]", "_", name)
+    name = re.sub(r"_+", "_", name).strip("_")
+    if len(name) > max_length:
+        name = name[:max_length].rstrip("_-.")
+    return name
+
+
+def expand_wandb_scalars(key: str, value: object) -> list[tuple[str, int | float | str]]:
+    """Expand a metric value into wandb-loggable scalar (sub_key, value) pairs."""
+    if isinstance(value, (int, float, str)):
+        return [(key, value)]
+    if isinstance(value, (list, tuple)):
+        expanded: list[tuple[str, int | float | str]] = []
+        for i, item in enumerate(value):
+            if isinstance(item, bool):
+                item = float(item)
+            if isinstance(item, (int, float)):
+                expanded.append((f"{key}/{i}", item))
+        return expanded
+    return []
 
 
 class WandBLogger:
@@ -128,8 +158,9 @@ class WandBLogger:
             return
 
         step_id = checkpoint_dir.name
-        artifact_name = f"{self._group}-{step_id}"
-        artifact_name = get_safe_wandb_artifact_name(artifact_name)
+        # Prefer job_name: short, unique per run, and within wandb's 128-char artifact limit.
+        base_name = self.job_name if self.job_name else self._group
+        artifact_name = get_safe_wandb_artifact_name(f"{base_name}-{step_id}")
         artifact = self._wandb.Artifact(artifact_name, type="model")
         pretrained_model_dir = checkpoint_dir / PRETRAINED_MODEL_DIR
 
@@ -181,23 +212,24 @@ class WandBLogger:
                 self._wandb.define_metric(new_custom_key, hidden=True)
 
         for k, v in d.items():
-            if not isinstance(v, (int | float | str)):
-                logging.warning(
-                    f'WandB logging of key "{k}" was ignored as its type "{type(v)}" is not handled by this wrapper.'
-                )
-                continue
-
             # Do not log the custom step key itself.
             if self._wandb_custom_step_key is not None and k in self._wandb_custom_step_key:
                 continue
 
-            if custom_step_key is not None:
-                value_custom_step = d[custom_step_key]
-                data = {f"{mode}/{k}": v, f"{mode}/{custom_step_key}": value_custom_step}
-                self._wandb.log(data)
+            metrics = expand_wandb_scalars(k, v)
+            if not metrics:
+                if v != [] and v != ():
+                    logging.warning(
+                        f'WandB logging of key "{k}" was ignored as its type "{type(v)}" is not handled by this wrapper.'
+                    )
                 continue
 
-            self._wandb.log(data={f"{mode}/{k}": v}, step=step)
+            data = {f"{mode}/{sub_key}": sub_val for sub_key, sub_val in metrics}
+            if custom_step_key is not None:
+                data[f"{mode}/{custom_step_key}"] = d[custom_step_key]
+                self._wandb.log(data)
+            else:
+                self._wandb.log(data, step=step)
 
     def log_video(self, video_path: str, step: int, mode: str = "train"):
         if mode not in {"train", "eval"}:

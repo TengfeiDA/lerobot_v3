@@ -14,6 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import ast
 from dataclasses import dataclass, field
 
 from lerobot.transforms import ImageTransformsConfig
@@ -26,10 +27,13 @@ class DatasetConfig:
     # keys common between the datasets are kept. Each dataset gets and additional transform that inserts the
     # "dataset_index" into the returned item. The index mapping is made according to the order in which the
     # datasets are provided.
-    repo_id: str
+    repo_id: str | list[str]
     # Root directory for a concrete local dataset tree (e.g. 'dataset/path'). If None, local datasets are
     # looked up under $HF_LEROBOT_HOME/repo_id and Hub downloads use a revision-safe cache under $HF_LEROBOT_HOME/hub.
     root: str | None = None
+    # Global stats file used when `repo_id` is a list of Anyverse datasets.
+    # Relative paths are resolved under `root`.
+    stats_path: str | None = None
     episodes: list[int] | None = None
     image_transforms: ImageTransformsConfig = field(default_factory=ImageTransformsConfig)
     revision: str | None = None
@@ -41,6 +45,18 @@ class DatasetConfig:
     streaming: bool = False
 
     def __post_init__(self) -> None:
+        # Draccus decodes YAML/JSON list values into `str | list[str]` as a stringified list
+        # (e.g. "['run_a', 'run_b']"). Coerce back to a real list for Anyverse multi-dataset configs.
+        if isinstance(self.repo_id, str):
+            stripped = self.repo_id.strip()
+            if stripped.startswith("[") and stripped.endswith("]"):
+                parsed = ast.literal_eval(stripped)
+                if not isinstance(parsed, list) or not all(isinstance(item, str) for item in parsed):
+                    raise ValueError(
+                        f"dataset.repo_id must be a string or list of strings, got: {self.repo_id!r}"
+                    )
+                self.repo_id = parsed
+
         if self.episodes is not None:
             if any(ep < 0 for ep in self.episodes):
                 raise ValueError(

@@ -46,6 +46,7 @@ from .language import (
     STYLE_REGISTRY,
     column_for_style,
 )
+from .anyverse_dataset import AnyverseDataset
 from .lerobot_dataset import LeRobotDataset
 from .multi_dataset import MultiLeRobotDataset
 from .pipeline_features import aggregate_pipeline_dataset_features, create_initial_features
@@ -80,6 +81,7 @@ __all__ = [
     "aggregate_datasets",
     "aggregate_pipeline_dataset_features",
     "aggregate_stats",
+    "AnyverseDataset",
     "convert_image_to_video_dataset",
     "create_initial_features",
     "create_lerobot_dataset_card",

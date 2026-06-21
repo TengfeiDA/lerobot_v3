@@ -152,8 +152,10 @@ def decode_video_frames_pyav(
             f"No frames could be decoded from {video_path} in the timestamp range [{first_ts}, {last_ts}]."
         )
 
-    query_ts = torch.tensor(timestamps)
-    loaded_ts_t = torch.tensor(loaded_ts)
+    # Use float64: parquet timestamps are float32 (frame_index/fps), and default
+    # float32 tensors can quantize large absolute times enough to false-fail tol.
+    query_ts = torch.tensor(timestamps, dtype=torch.float64)
+    loaded_ts_t = torch.tensor(loaded_ts, dtype=torch.float64)
 
     # compute distances between each query timestamp and timestamps of all loaded frames
     dist = torch.cdist(query_ts[:, None], loaded_ts_t[:, None], p=1)
@@ -363,8 +365,10 @@ def decode_video_frames_torchcodec(
         if log_loaded_timestamps:
             logger.info(f"Frame loaded at timestamp={pts:.4f}")
 
-    query_ts = torch.tensor(timestamps)
-    loaded_ts = torch.tensor(loaded_ts)
+    # Use float64: parquet timestamps are float32 (frame_index/fps), and default
+    # float32 tensors can quantize large absolute times enough to false-fail tol.
+    query_ts = torch.tensor(timestamps, dtype=torch.float64)
+    loaded_ts = torch.tensor(loaded_ts, dtype=torch.float64)
 
     # compute distances between each query timestamp and loaded timestamps
     dist = torch.cdist(query_ts[:, None], loaded_ts[:, None], p=1)
