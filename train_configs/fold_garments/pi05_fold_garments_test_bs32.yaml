@@ -12,21 +12,22 @@ policy:
   device: cuda
   dtype: bfloat16
   compile_model: false
-  gradient_checkpointing: false
+  gradient_checkpointing: true
   train_expert_only: false
   use_relative_actions: true
-  tokenizer_max_length: 96
+  tokenizer_max_length: 128
   # Dim 7 & 14 (1-indexed): left/right gripper (left_joint_7.pos, right_joint_7.pos). Keep absolute, like OpenPI make_bool_mask(6, -1, 6, -1).
   relative_exclude_joints:
     - joint_7
   optimizer_lr: 2.5e-5
-  scheduler_warmup_steps: 1000
+  optimizer_weight_decay: 1e-10
+  scheduler_warmup_steps: 500
   scheduler_decay_steps: 10000
   scheduler_decay_lr: 2.5e-6
 
-job_name: pi05_fold_garments_test_bs32
+job_name: lerobot_pi05_fold_garments_bs32
 steps: 10000
-save_freq: 2000
+save_freq: 5000
 log_freq: 1
 batch_size: 32
 num_workers: 8

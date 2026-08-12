@@ -94,6 +94,14 @@ class TrainPipelineConfig(HubMixin):
     # Set to True to use deterministic cuDNN algorithms for reproducibility.
     # This disables cudnn.benchmark and may reduce training speed by ~10-20 percent.
     cudnn_deterministic: bool = False
+    # Mixed-precision mode forwarded to accelerate's `Accelerator(mixed_precision=...)`.
+    # Options: "no" (full precision), "fp16", "bf16". When set, forward/backward run under
+    # autocast (matmul/conv computed in the chosen low precision for speed/activation memory)
+    # while master weights, gradients and optimizer states stay in their parameter dtype
+    # (fp32 when the policy `dtype` is float32) for numerical stability.
+    # When None (default), the value is taken from the accelerate launch flag / env,
+    # preserving the previous behavior.
+    mixed_precision: str | None = None
     # Number of workers for the dataloader.
     num_workers: int = 4
     batch_size: int = 8
@@ -169,6 +177,11 @@ class TrainPipelineConfig(HubMixin):
             if self.reward_model is not None:
                 self.reward_model.pretrained_path = str(policy_dir)
             self.checkpoint_path = policy_dir.parent
+
+        if self.mixed_precision is not None and self.mixed_precision not in ("no", "fp16", "bf16"):
+            raise ValueError(
+                f"Invalid mixed_precision: {self.mixed_precision!r}. Expected one of 'no', 'fp16', 'bf16' or None."
+            )
 
         if self.policy is None and self.reward_model is None:
             raise ValueError(

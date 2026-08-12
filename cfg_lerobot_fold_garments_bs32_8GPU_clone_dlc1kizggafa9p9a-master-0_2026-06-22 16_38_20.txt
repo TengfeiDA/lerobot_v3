@@ -1,0 +1,1845 @@
+DLC mirror log: /mnt/workspace/datf/lerobot/outputs/dlc_logs/20260622_073440_rank0_2.log
+
+bash script start (lerobot DLC multi-node training)
+Installing uv...
+Looking in indexes: https://mirrors.cloud.aliyuncs.com/pypi/simple
+Requirement already satisfied: uv in /nasmnt/envs/cosyvoice_vllm_train/lib/python3.10/site-packages (0.9.7)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+RANK (node): 0, HF_DATASETS_CACHE: /tmp/.hf_cache/rank_0
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: chinadtf (chinadtf-anyverse) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+Config Path: /mnt/workspace/datf/lerobot/train_configs/fold_garments/pi05_fold_garments_test_bs32.yaml
+Single-node NCCL: NCCL_IB_DISABLE=1, NCCL_CUMEM_HOST_ENABLE=0
+Distributed: num_machines=1, machine_rank=0, nproc_per_node=8, total_processes=8
+
+Start training with accelerate launch...
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+INFO 2026-06-22 07:35:18 ot_train.py:213 {'batch_size': 32,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': ['fold_garments.arxx5_bimanual.9.yanchangchun.20260603_161424',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_170522',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_175648',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_101344',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_112108',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_133526',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_145059',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_161322',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_165840',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_180702',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_103221',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_111325',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_112427',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_150613',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_165303',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_182015',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_132917',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_155213',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_171106',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_180138',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_144234',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_153220',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_165058',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_174535',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_103023',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_134353',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_152011',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_160523'],
+             'return_uint8': False,
+             'revision': None,
+             'root': '/mnt/workspace/datf/lerobot/anyverse_human_data_record/arxx5_bimanual/fold_garments_v3',
+             'stats_path': '/mnt/workspace/datf/lerobot/train_configs/fold_garments/pi05_fold_garments_test_0620_norm_stats.json',
+             'streaming': False,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec'},
+ 'env': None,
+ 'eval': {'batch_size': 50, 'n_episodes': 50, 'use_async_envs': True},
+ 'eval_freq': 20000,
+ 'job_name': 'pi05_fold_garments_test_bs32_A100_0622',
+ 'log_freq': 1,
+ 'num_workers': 8,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'grad_clip_norm': 1.0,
+               'lr': 2.5e-05,
+               'type': 'adamw',
+               'weight_decay': 0.01},
+ 'output_dir': 'outputs/train/2026-06-22/07-35-17_pi05_fold_garments_test_bs32_A100_0622',
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'action_expert_variant': 'gemma_300m',
+            'action_feature_names': None,
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': 'bfloat16',
+            'empty_cameras': 0,
+            'freeze_vision_encoder': False,
+            'gradient_checkpointing': True,
+            'image_resolution': [224, 224],
+            'input_features': {'observation.images.base_0_rgb': {'shape': [3,
+                                                                           224,
+                                                                           224],
+                                                                 'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.left_wrist_0_rgb': {'shape': [3,
+                                                                                 224,
+                                                                                 224],
+                                                                       'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.right_wrist_0_rgb': {'shape': [3,
+                                                                                  224,
+                                                                                  224],
+                                                                        'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [32],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'STATE': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_inference_steps': 10,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_grad_clip_norm': 1.0,
+            'optimizer_lr': 2.5e-05,
+            'optimizer_weight_decay': 0.01,
+            'output_features': {'action': {'shape': [32],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'paligemma_variant': 'gemma_2b',
+            'pretrained_path': '/mnt/workspace/datf/weights/pi05_base',
+            'private': None,
+            'push_to_hub': False,
+            'relative_exclude_joints': ['gripper'],
+            'repo_id': None,
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 10000,
+            'scheduler_warmup_steps': 1000,
+            'tags': None,
+            'time_sampling_beta_alpha': 1.5,
+            'time_sampling_beta_beta': 1.0,
+            'time_sampling_offset': 0.001,
+            'time_sampling_scale': 0.999,
+            'tokenizer_max_length': 96,
+            'train_expert_only': False,
+            'type': 'pi05',
+            'use_amp': False,
+            'use_peft': False,
+            'use_relative_actions': True},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.head': 'observation.images.base_0_rgb',
+                'observation.images.left_wrist': 'observation.images.left_wrist_0_rgb',
+                'observation.images.right_wrist': 'observation.images.right_wrist_0_rgb'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_freq': 2000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 10000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 2.5e-05,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 10000,
+ 'tolerance_s': 0.0001,
+ 'use_policy_training_preset': True,
+ 'wandb': {'add_tags': True,
+           'disable_artifact': True,
+           'enable': True,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-06-22 07:35:24 db_utils.py:151 Logs will be synced with wandb.
+INFO 2026-06-22 07:35:24 db_utils.py:152 Track this run --> https://wandb.ai/chinadtf-anyverse/lerobot/runs/8l0xxixe
+INFO 2026-06-22 07:35:24 ot_train.py:237 Creating dataset
+INFO 2026-06-22 07:35:41 /factory.py:141 Anyverse datasets were provided. Applied the following index mapping to the provided datasets: { 'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_161424': 0,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_170522': 1,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_175648': 2,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_101344': 3,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_112108': 4,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_133526': 5,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_145059': 6,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_161322': 7,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_165840': 8,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_180702': 9,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_103221': 10,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_111325': 11,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_112427': 12,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_150613': 13,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_165303': 14,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_182015': 15,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_132917': 16,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_155213': 17,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_171106': 18,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_180138': 19,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_144234': 20,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_153220': 21,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_165058': 22,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_174535': 23,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_103023': 24,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_134353': 25,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_152011': 26,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_160523': 27}
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO cudaDriverVersion 12040
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Bootstrap: Using eth0:22.26.102.254<0>
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Comm config Blocking set to 1
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO ncclCommInitRankConfig comm 0xf09bbc0 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO transport/net_ib.cc:852 -> 3
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Failed to initialize NET plugin IB
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NET/Socket : Using [0]eth0:22.26.102.254<0> [1]eth1:22.26.103.35<0> [2]eth2:22.26.103.171<0> [3]eth3:22.26.111.32<0>
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Initialized NET plugin Socket
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Assigned NET plugin Socket to comm
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Using network Socket
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO ncclCommInitRankConfig comm 0xfa5af50 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 4000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO ncclCommInitRankConfig comm 0xdd80650 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId 10000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO ncclCommInitRankConfig comm 0xf94b5b0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId 17000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO ncclCommInitRankConfig comm 0xdf36e80 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 9000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO ncclCommInitRankConfig comm 0xdfcf110 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId 16000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO ncclCommInitRankConfig comm 0xf6d33f0 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId 11000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO ncclCommInitRankConfig comm 0xeadb970 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId a000 commId 0xf1e7e4957597f96c - Init START
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO RAS client listening socket at ::1<28028>
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Bootstrap timings total 0.002293 (create 0.000028, send 0.000121, recv 0.000097, ring 0.000671, delay 0.000001)
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Bootstrap timings total 0.248040 (create 0.000034, send 0.000125, recv 0.155339, ring 0.001660, delay 0.000000)
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Bootstrap timings total 0.001866 (create 0.000029, send 0.000080, recv 0.001305, ring 0.000196, delay 0.000001)
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Bootstrap timings total 0.001048 (create 0.000027, send 0.000067, recv 0.000046, ring 0.000543, delay 0.000000)
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Bootstrap timings total 0.000636 (create 0.000030, send 0.000071, recv 0.000121, ring 0.000193, delay 0.000000)
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Bootstrap timings total 0.000983 (create 0.000027, send 0.000067, recv 0.000096, ring 0.000443, delay 0.000000)
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Bootstrap timings total 0.041106 (create 0.000042, send 0.000103, recv 0.040269, ring 0.000114, delay 0.000000)
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Bootstrap timings total 0.092854 (create 0.000047, send 0.000113, recv 0.091028, ring 0.001291, delay 0.000001)
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 6 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NVLS multicast support is not available on dev 6 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 5 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NVLS multicast support is not available on dev 5 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 7 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NVLS multicast support is not available on dev 7 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NVLS multicast support is not available on dev 2 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 4 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NVLS multicast support is not available on dev 4 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NVLS multicast support is not available on dev 3 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NVLS multicast support is not available on dev 1 (NVLS_NCHANNELS 0)
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO comm 0xdd80650 rank 4 nRanks 8 nNodes 1 localRanks 8 localRank 4 MNNVL 0
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO comm 0xeadb970 rank 3 nRanks 8 nNodes 1 localRanks 8 localRank 3 MNNVL 0
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO comm 0xdf36e80 rank 2 nRanks 8 nNodes 1 localRanks 8 localRank 2 MNNVL 0
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO comm 0xf6d33f0 rank 5 nRanks 8 nNodes 1 localRanks 8 localRank 5 MNNVL 0
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO comm 0xf09bbc0 rank 0 nRanks 8 nNodes 1 localRanks 8 localRank 0 MNNVL 0
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO comm 0xdfcf110 rank 6 nRanks 8 nNodes 1 localRanks 8 localRank 6 MNNVL 0
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO comm 0xfa5af50 rank 1 nRanks 8 nNodes 1 localRanks 8 localRank 1 MNNVL 0
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO comm 0xf94b5b0 rank 7 nRanks 8 nNodes 1 localRanks 8 localRank 7 MNNVL 0
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 00/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 01/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Trees [0] 7/-1/-1->4->5 [1] 7/-1/-1->4->5 [2] 7/-1/-1->4->5 [3] 7/-1/-1->4->5 [4] 7/-1/-1->4->5 [5] 7/-1/-1->4->5 [6] 7/-1/-1->4->5 [7] 7/-1/-1->4->5 [8] 7/-1/-1->4->5 [9] 7/-1/-1->4->5 [10] 7/-1/-1->4->5 [11] 7/-1/-1->4->5 [12] 7/-1/-1->4->5 [13] 7/-1/-1->4->5 [14] 7/-1/-1->4->5 [15] 7/-1/-1->4->5 [16] 7/-1/-1->4->5 [17] 7/-1/-1->4->5 [18] 7/-1/-1->4->5 [19] 7/-1/-1->4->5 [20] 7/-1/-1->4->5 [21] 7/-1/-1->4->5 [22] 7/-1/-1->4->5 [23] 7/-1/-1->4->5
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Trees [0] 5/-1/-1->2->3 [1] 5/-1/-1->2->3 [2] 5/-1/-1->2->3 [3] 5/-1/-1->2->3 [4] 5/-1/-1->2->3 [5] 5/-1/-1->2->3 [6] 5/-1/-1->2->3 [7] 5/-1/-1->2->3 [8] 5/-1/-1->2->3 [9] 5/-1/-1->2->3 [10] 5/-1/-1->2->3 [11] 5/-1/-1->2->3 [12] 5/-1/-1->2->3 [13] 5/-1/-1->2->3 [14] 5/-1/-1->2->3 [15] 5/-1/-1->2->3 [16] 5/-1/-1->2->3 [17] 5/-1/-1->2->3 [18] 5/-1/-1->2->3 [19] 5/-1/-1->2->3 [20] 5/-1/-1->2->3 [21] 5/-1/-1->2->3 [22] 5/-1/-1->2->3 [23] 5/-1/-1->2->3
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 02/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Trees [0] 2/-1/-1->3->1 [1] 2/-1/-1->3->1 [2] 2/-1/-1->3->1 [3] 2/-1/-1->3->1 [4] 2/-1/-1->3->1 [5] 2/-1/-1->3->1 [6] 2/-1/-1->3->1 [7] 2/-1/-1->3->1 [8] 2/-1/-1->3->1 [9] 2/-1/-1->3->1 [10] 2/-1/-1->3->1 [11] 2/-1/-1->3->1 [12] 2/-1/-1->3->1 [13] 2/-1/-1->3->1 [14] 2/-1/-1->3->1 [15] 2/-1/-1->3->1 [16] 2/-1/-1->3->1 [17] 2/-1/-1->3->1 [18] 2/-1/-1->3->1 [19] 2/-1/-1->3->1 [20] 2/-1/-1->3->1 [21] 2/-1/-1->3->1 [22] 2/-1/-1->3->1 [23] 2/-1/-1->3->1
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 03/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 04/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 05/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Trees [0] 3/-1/-1->1->0 [1] 3/-1/-1->1->0 [2] 3/-1/-1->1->0 [3] 3/-1/-1->1->0 [4] 3/-1/-1->1->0 [5] 3/-1/-1->1->0 [6] 3/-1/-1->1->0 [7] 3/-1/-1->1->0 [8] 3/-1/-1->1->0 [9] 3/-1/-1->1->0 [10] 3/-1/-1->1->0 [11] 3/-1/-1->1->0 [12] 3/-1/-1->1->0 [13] 3/-1/-1->1->0 [14] 3/-1/-1->1->0 [15] 3/-1/-1->1->0 [16] 3/-1/-1->1->0 [17] 3/-1/-1->1->0 [18] 3/-1/-1->1->0 [19] 3/-1/-1->1->0 [20] 3/-1/-1->1->0 [21] 3/-1/-1->1->0 [22] 3/-1/-1->1->0 [23] 3/-1/-1->1->0
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 06/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 07/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 08/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 09/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 10/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Trees [0] -1/-1/-1->6->7 [1] -1/-1/-1->6->7 [2] -1/-1/-1->6->7 [3] -1/-1/-1->6->7 [4] -1/-1/-1->6->7 [5] -1/-1/-1->6->7 [6] -1/-1/-1->6->7 [7] -1/-1/-1->6->7 [8] -1/-1/-1->6->7 [9] -1/-1/-1->6->7 [10] -1/-1/-1->6->7 [11] -1/-1/-1->6->7 [12] -1/-1/-1->6->7 [13] -1/-1/-1->6->7 [14] -1/-1/-1->6->7 [15] -1/-1/-1->6->7 [16] -1/-1/-1->6->7 [17] -1/-1/-1->6->7 [18] -1/-1/-1->6->7 [19] -1/-1/-1->6->7 [20] -1/-1/-1->6->7 [21] -1/-1/-1->6->7 [22] -1/-1/-1->6->7 [23] -1/-1/-1->6->7
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 11/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 12/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 13/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 14/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 15/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Trees [0] 4/-1/-1->5->2 [1] 4/-1/-1->5->2 [2] 4/-1/-1->5->2 [3] 4/-1/-1->5->2 [4] 4/-1/-1->5->2 [5] 4/-1/-1->5->2 [6] 4/-1/-1->5->2 [7] 4/-1/-1->5->2 [8] 4/-1/-1->5->2 [9] 4/-1/-1->5->2 [10] 4/-1/-1->5->2 [11] 4/-1/-1->5->2 [12] 4/-1/-1->5->2 [13] 4/-1/-1->5->2 [14] 4/-1/-1->5->2 [15] 4/-1/-1->5->2 [16] 4/-1/-1->5->2 [17] 4/-1/-1->5->2 [18] 4/-1/-1->5->2 [19] 4/-1/-1->5->2 [20] 4/-1/-1->5->2 [21] 4/-1/-1->5->2 [22] 4/-1/-1->5->2 [23] 4/-1/-1->5->2
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 16/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 17/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 18/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 19/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 20/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 21/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 22/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 23/24 : 0 1 3 2 5 4 7 6
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Trees [0] 6/-1/-1->7->4 [1] 6/-1/-1->7->4 [2] 6/-1/-1->7->4 [3] 6/-1/-1->7->4 [4] 6/-1/-1->7->4 [5] 6/-1/-1->7->4 [6] 6/-1/-1->7->4 [7] 6/-1/-1->7->4 [8] 6/-1/-1->7->4 [9] 6/-1/-1->7->4 [10] 6/-1/-1->7->4 [11] 6/-1/-1->7->4 [12] 6/-1/-1->7->4 [13] 6/-1/-1->7->4 [14] 6/-1/-1->7->4 [15] 6/-1/-1->7->4 [16] 6/-1/-1->7->4 [17] 6/-1/-1->7->4 [18] 6/-1/-1->7->4 [19] 6/-1/-1->7->4 [20] 6/-1/-1->7->4 [21] 6/-1/-1->7->4 [22] 6/-1/-1->7->4 [23] 6/-1/-1->7->4
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [7] 1/-1/-1->0->-1 [8] 1/-1/-1->0->-1 [9] 1/-1/-1->0->-1 [10] 1/-1/-1->0->-1 [11] 1/-1/-1->0->-1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] 1/-1/-1->0->-1 [19] 1/-1/-1->0->-1 [20] 1/-1/-1->0->-1 [21] 1/-1/-1->0->-1 [22] 1/-1/-1->0->-1 [23] 1/-1/-1->0->-1
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO P2P Chunksize set to 524288
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:158:465 [0] NCCL INFO [Proxy Service] Device 3 CPU core 2
+dlc1kizggafa9p9a-master-0:158:466 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 7
+dlc1kizggafa9p9a-master-0:157:467 [0] NCCL INFO [Proxy Service] Device 2 CPU core 10
+dlc1kizggafa9p9a-master-0:157:468 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 11
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:159:469 [0] NCCL INFO [Proxy Service] Device 4 CPU core 75
+dlc1kizggafa9p9a-master-0:159:470 [0] NCCL INFO [Proxy Service UDS] Device 4 CPU core 74
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:156:471 [0] NCCL INFO [Proxy Service] Device 1 CPU core 12
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:156:472 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 13
+dlc1kizggafa9p9a-master-0:160:473 [0] NCCL INFO [Proxy Service] Device 5 CPU core 70
+dlc1kizggafa9p9a-master-0:160:475 [0] NCCL INFO [Proxy Service UDS] Device 5 CPU core 72
+dlc1kizggafa9p9a-master-0:162:474 [0] NCCL INFO [Proxy Service] Device 7 CPU core 71
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:162:476 [0] NCCL INFO [Proxy Service UDS] Device 7 CPU core 76
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:155:477 [0] NCCL INFO [Proxy Service] Device 0 CPU core 14
+dlc1kizggafa9p9a-master-0:155:478 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 17
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlc1kizggafa9p9a-master-0:161:479 [0] NCCL INFO [Proxy Service] Device 6 CPU core 49
+dlc1kizggafa9p9a-master-0:161:480 [0] NCCL INFO [Proxy Service UDS] Device 6 CPU core 50
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO CC Off, workFifoBytes 1048576
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO ncclCommInitRankConfig comm 0xdf36e80 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 9000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO ncclCommInitRankConfig comm 0xdfcf110 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId 16000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 8 total 0.84 (kernels 0.13, alloc 0.21, bootstrap 0.00, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Init timings - ncclCommInitRankConfig: rank 6 nranks 8 total 0.84 (kernels 0.13, alloc 0.21, bootstrap 0.00, allgathers 0.01, topo 0.27, graphs 0.00, connections 0.13, rest 0.07)
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO ncclCommInitRankConfig comm 0xdd80650 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId 10000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO ncclCommInitRankConfig comm 0xf09bbc0 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 8 total 0.89 (kernels 0.10, alloc 0.05, bootstrap 0.25, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 8 total 0.84 (kernels 0.12, alloc 0.19, bootstrap 0.04, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO ncclCommInitRankConfig comm 0xeadb970 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId a000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO ncclCommInitRankConfig comm 0xf6d33f0 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId 11000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO ncclCommInitRankConfig comm 0xfa5af50 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 4000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO ncclCommInitRankConfig comm 0xf94b5b0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId 17000 commId 0xf1e7e4957597f96c - Init COMPLETE
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 8 total 0.84 (kernels 0.13, alloc 0.21, bootstrap 0.00, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Init timings - ncclCommInitRankConfig: rank 5 nranks 8 total 0.84 (kernels 0.13, alloc 0.21, bootstrap 0.00, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 8 total 0.84 (kernels 0.11, alloc 0.14, bootstrap 0.09, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 8 total 0.84 (kernels 0.13, alloc 0.21, bootstrap 0.00, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 00/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 00/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 00/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 01/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 01/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 02/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 01/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 02/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 03/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 02/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 03/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 04/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 03/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 04/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 05/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 04/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 05/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 06/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 05/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 06/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 07/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 06/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 07/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 08/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 07/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 08/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 09/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 08/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 09/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 10/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 09/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 10/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 11/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 10/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 11/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 12/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 11/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 12/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 13/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 12/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 13/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 14/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 13/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 14/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 15/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 14/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 15/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 16/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 15/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 16/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 17/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 16/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 17/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 18/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 17/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 18/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 19/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 18/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 19/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 20/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 19/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 20/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 21/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 20/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 21/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 22/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 21/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 22/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Channel 23/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 22/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Channel 23/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Channel 23/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 00/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 00/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 00/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 01/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 01/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 01/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 02/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 02/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 02/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 03/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 03/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 03/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 04/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 04/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 04/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 05/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 05/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 05/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 06/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 06/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 06/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 07/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 07/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 07/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 08/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 08/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 08/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 09/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 09/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 09/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 10/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 10/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 10/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 11/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 11/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 11/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 12/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 12/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 12/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 13/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 13/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 13/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 14/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 14/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 14/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 15/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 15/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 15/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 16/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 16/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 16/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 17/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 17/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 17/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 18/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 18/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 18/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 19/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 19/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 19/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 20/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 20/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 20/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 21/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 21/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 21/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 22/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 22/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 22/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Channel 23/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Channel 23/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Channel 23/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 02/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 03/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 04/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 05/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 06/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 07/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 08/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 09/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 10/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 11/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 12/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 13/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 14/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 15/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 16/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 17/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 18/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 19/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 20/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 21/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 22/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Channel 23/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlc1kizggafa9p9a-master-0:161:161 [6] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlc1kizggafa9p9a-master-0:156:156 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+INFO 2026-06-22 07:35:43 ot_train.py:271 Creating policy
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+INFO 2026-06-22 07:37:24 ing_pi05.py:611 Enabled gradient checkpointing for PI05Pytorch model
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+✓ Loaded state dict from model.safetensors
+WARNING 2026-06-22 07:37:26 ng_pi05.py:1109 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.bias
+WARNING 2026-06-22 07:37:26 ng_pi05.py:1109 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.weight
+Remapped 812 state dict keys
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+✓ Loaded state dict from model.safetensors✓ Loaded state dict from model.safetensors
+
+✓ Loaded state dict from model.safetensors
+✓ Loaded state dict from model.safetensors
+✓ Loaded state dict from model.safetensors
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Remapped 812 state dict keys
+Remapped 812 state dict keysRemapped 812 state dict keysRemapped 812 state dict keys
+
+
+Remapped 812 state dict keys
+All keys loaded successfully!
+All keys loaded successfully!
+All keys loaded successfully!All keys loaded successfully!
+
+All keys loaded successfully!
+All keys loaded successfully!
+✓ Loaded state dict from model.safetensors✓ Loaded state dict from model.safetensors
+
+Remapped 812 state dict keysRemapped 812 state dict keys
+
+All keys loaded successfully!
+All keys loaded successfully!
+INFO 2026-06-22 07:37:52 ot_train.py:343 Creating optimizer and scheduler
+INFO 2026-06-22 07:37:52 ot_train.py:370 Output dir: outputs/train/2026-06-22/07-35-17_pi05_fold_garments_test_bs32_A100_0622
+INFO 2026-06-22 07:37:52 ot_train.py:377 cfg.steps=10000 (10K)
+INFO 2026-06-22 07:37:52 ot_train.py:378 dataset.num_frames=1364914 (1M)
+INFO 2026-06-22 07:37:52 ot_train.py:379 dataset.num_episodes=370
+INFO 2026-06-22 07:37:52 ot_train.py:382 Effective batch size: 32 x 8 = 256
+INFO 2026-06-22 07:37:52 ot_train.py:383 num_learnable_params=4143404816 (4B)
+INFO 2026-06-22 07:37:52 ot_train.py:384 num_total_params=4143404816 (4B)
+Training:   0%|          | 0/10000 [00:00<?, ?step/s]INFO 2026-06-22 07:37:53 ot_train.py:454 Start offline training on a fixed dataset, with effective batch size: 256
+Training:   0%|          | 1/10000 [00:31<87:33:38, 31.53s/step]INFO 2026-06-22 07:38:24 ot_train.py:489 step:1 smpl:256 ep:0 epch:0.00 loss:0.353 grdn:3.277 lr:5.0e-08 updt_s:17.563 data_s:13.957
+Training:   0%|          | 2/10000 [00:36<44:13:26, 15.92s/step]INFO 2026-06-22 07:38:29 ot_train.py:489 step:2 smpl:512 ep:0 epch:0.00 loss:0.329 grdn:2.769 lr:7.5e-08 updt_s:4.981 data_s:0.015
+Training:   0%|          | 3/10000 [00:41<30:17:18, 10.91s/step]INFO 2026-06-22 07:38:34 ot_train.py:489 step:3 smpl:768 ep:0 epch:0.00 loss:0.354 grdn:3.119 lr:1.0e-07 updt_s:4.917 data_s:0.014
+Training:   0%|          | 4/10000 [00:46<23:44:16,  8.55s/step]INFO 2026-06-22 07:38:39 ot_train.py:489 step:4 smpl:1K ep:0 epch:0.00 loss:0.364 grdn:2.967 lr:1.2e-07 updt_s:4.906 data_s:0.023
+Training:   0%|          | 5/10000 [00:51<20:07:44,  7.25s/step]INFO 2026-06-22 07:38:44 ot_train.py:489 step:5 smpl:1K ep:0 epch:0.00 loss:0.329 grdn:2.428 lr:1.5e-07 updt_s:4.921 data_s:0.019
+Training:   0%|          | 6/10000 [00:56<17:57:00,  6.47s/step]INFO 2026-06-22 07:38:49 ot_train.py:489 step:6 smpl:2K ep:0 epch:0.00 loss:0.376 grdn:2.730 lr:1.7e-07 updt_s:4.920 data_s:0.018
+Training:   0%|          | 7/10000 [01:01<16:33:27,  5.96s/step]INFO 2026-06-22 07:38:54 ot_train.py:489 step:7 smpl:2K ep:0 epch:0.00 loss:0.315 grdn:3.846 lr:2.0e-07 updt_s:4.906 data_s:0.021
+Training:   0%|          | 8/10000 [01:06<15:38:39,  5.64s/step]INFO 2026-06-22 07:38:59 ot_train.py:489 step:8 smpl:2K ep:1 epch:0.00 loss:0.388 grdn:2.914 lr:2.2e-07 updt_s:4.911 data_s:0.016
+Training:   0%|          | 9/10000 [01:11<15:01:41,  5.42s/step]INFO 2026-06-22 07:39:04 ot_train.py:489 step:9 smpl:2K ep:1 epch:0.00 loss:0.316 grdn:3.193 lr:2.5e-07 updt_s:4.901 data_s:0.021
+Training:   0%|          | 10/10000 [01:16<14:36:24,  5.26s/step]INFO 2026-06-22 07:39:09 ot_train.py:489 step:10 smpl:3K ep:1 epch:0.00 loss:0.291 grdn:2.630 lr:2.7e-07 updt_s:4.898 data_s:0.021
+Training:   0%|          | 11/10000 [01:20<14:19:05,  5.16s/step]INFO 2026-06-22 07:39:14 ot_train.py:489 step:11 smpl:3K ep:1 epch:0.00 loss:0.385 grdn:4.005 lr:3.0e-07 updt_s:4.901 data_s:0.019
+Training:   0%|          | 12/10000 [01:25<14:07:01,  5.09s/step]INFO 2026-06-22 07:39:19 ot_train.py:489 step:12 smpl:3K ep:1 epch:0.00 loss:0.414 grdn:3.325 lr:3.2e-07 updt_s:4.899 data_s:0.019
+Training:   0%|          | 13/10000 [01:30<13:58:40,  5.04s/step]INFO 2026-06-22 07:39:24 ot_train.py:489 step:13 smpl:3K ep:1 epch:0.00 loss:0.396 grdn:3.503 lr:3.5e-07 updt_s:4.900 data_s:0.019
+Training:   0%|          | 14/10000 [01:35<13:52:59,  5.00s/step]INFO 2026-06-22 07:39:29 ot_train.py:489 step:14 smpl:4K ep:1 epch:0.00 loss:0.378 grdn:2.535 lr:3.7e-07 updt_s:4.895 data_s:0.026
+Training:   0%|          | 15/10000 [01:40<13:48:37,  4.98s/step]INFO 2026-06-22 07:39:33 ot_train.py:489 step:15 smpl:4K ep:1 epch:0.00 loss:0.320 grdn:2.801 lr:4.0e-07 updt_s:4.894 data_s:0.020
+Training:   0%|          | 16/10000 [01:45<13:45:21,  4.96s/step]INFO 2026-06-22 07:39:38 ot_train.py:489 step:16 smpl:4K ep:1 epch:0.00 loss:0.420 grdn:3.232 lr:4.2e-07 updt_s:4.888 data_s:0.022
+Training:   0%|          | 17/10000 [01:50<13:46:18,  4.97s/step]INFO 2026-06-22 07:39:43 ot_train.py:489 step:17 smpl:4K ep:1 epch:0.00 loss:0.403 grdn:3.293 lr:4.5e-07 updt_s:4.955 data_s:0.019
+Training:   0%|          | 18/10000 [01:55<13:56:34,  5.03s/step]INFO 2026-06-22 07:39:49 ot_train.py:489 step:18 smpl:5K ep:1 epch:0.00 loss:0.390 grdn:3.193 lr:4.7e-07 updt_s:5.148 data_s:0.019
+Training:   0%|          | 19/10000 [02:00<13:50:30,  4.99s/step]INFO 2026-06-22 07:39:53 ot_train.py:489 step:19 smpl:5K ep:1 epch:0.00 loss:0.327 grdn:3.761 lr:5.0e-07 updt_s:4.887 data_s:0.016
+Training:   0%|          | 20/10000 [02:05<13:46:27,  4.97s/step]INFO 2026-06-22 07:39:58 ot_train.py:489 step:20 smpl:5K ep:1 epch:0.00 loss:0.332 grdn:3.204 lr:5.2e-07 updt_s:4.887 data_s:0.021
+Training:   0%|          | 21/10000 [02:10<13:43:45,  4.95s/step]INFO 2026-06-22 07:40:03 ot_train.py:489 step:21 smpl:5K ep:1 epch:0.00 loss:0.405 grdn:3.171 lr:5.5e-07 updt_s:4.889 data_s:0.021
+Training:   0%|          | 22/10000 [02:15<13:41:36,  4.94s/step]INFO 2026-06-22 07:40:08 ot_train.py:489 step:22 smpl:6K ep:2 epch:0.00 loss:0.317 grdn:3.282 lr:5.7e-07 updt_s:4.886 data_s:0.020
+Training:   0%|          | 23/10000 [02:20<13:40:18,  4.93s/step]INFO 2026-06-22 07:40:13 ot_train.py:489 step:23 smpl:6K ep:2 epch:0.00 loss:0.409 grdn:3.344 lr:6.0e-07 updt_s:4.889 data_s:0.021
+Training:   0%|          | 24/10000 [02:25<13:39:24,  4.93s/step]INFO 2026-06-22 07:40:18 ot_train.py:489 step:24 smpl:6K ep:2 epch:0.00 loss:0.424 grdn:3.464 lr:6.2e-07 updt_s:4.888 data_s:0.023
+Training:   0%|          | 25/10000 [02:30<13:38:44,  4.92s/step]INFO 2026-06-22 07:40:23 ot_train.py:489 step:25 smpl:6K ep:2 epch:0.00 loss:0.343 grdn:3.284 lr:6.5e-07 updt_s:4.889 data_s:0.021
+Training:   0%|          | 26/10000 [02:35<13:42:56,  4.95s/step]INFO 2026-06-22 07:40:28 ot_train.py:489 step:26 smpl:7K ep:2 epch:0.00 loss:0.245 grdn:2.680 lr:6.7e-07 updt_s:4.982 data_s:0.022
+Training:   0%|          | 27/10000 [02:40<13:48:45,  4.99s/step]INFO 2026-06-22 07:40:33 ot_train.py:489 step:27 smpl:7K ep:2 epch:0.01 loss:0.324 grdn:3.415 lr:7.0e-07 updt_s:5.043 data_s:0.020
+Training:   0%|          | 28/10000 [02:45<13:45:14,  4.97s/step]INFO 2026-06-22 07:40:38 ot_train.py:489 step:28 smpl:7K ep:2 epch:0.01 loss:0.451 grdn:3.877 lr:7.2e-07 updt_s:4.890 data_s:0.021
+Training:   0%|          | 29/10000 [02:50<13:42:46,  4.95s/step]INFO 2026-06-22 07:40:43 ot_train.py:489 step:29 smpl:7K ep:2 epch:0.01 loss:0.294 grdn:3.593 lr:7.5e-07 updt_s:4.889 data_s:0.021
+Training:   0%|          | 30/10000 [02:54<13:41:16,  4.94s/step]INFO 2026-06-22 07:40:48 ot_train.py:489 step:30 smpl:8K ep:2 epch:0.01 loss:0.280 grdn:2.578 lr:7.7e-07 updt_s:4.891 data_s:0.022
+Training:   0%|          | 31/10000 [02:59<13:39:32,  4.93s/step]INFO 2026-06-22 07:40:53 ot_train.py:489 step:31 smpl:8K ep:2 epch:0.01 loss:0.334 grdn:3.252 lr:8.0e-07 updt_s:4.885 data_s:0.017
+Training:   0%|          | 32/10000 [03:04<13:38:35,  4.93s/step]INFO 2026-06-22 07:40:58 ot_train.py:489 step:32 smpl:8K ep:2 epch:0.01 loss:0.301 grdn:3.728 lr:8.2e-07 updt_s:4.890 data_s:0.019
+Training:   0%|          | 33/10000 [03:09<13:37:40,  4.92s/step]INFO 2026-06-22 07:41:03 ot_train.py:489 step:33 smpl:8K ep:2 epch:0.01 loss:0.303 grdn:3.336 lr:8.5e-07 updt_s:4.883 data_s:0.021
+Training:   0%|          | 34/10000 [03:14<13:37:11,  4.92s/step]INFO 2026-06-22 07:41:07 ot_train.py:489 step:34 smpl:9K ep:2 epch:0.01 loss:0.258 grdn:3.069 lr:8.7e-07 updt_s:4.890 data_s:0.019
+Training:   0%|          | 35/10000 [03:19<13:43:17,  4.96s/step]INFO 2026-06-22 07:41:12 ot_train.py:489 step:35 smpl:9K ep:2 epch:0.01 loss:0.212 grdn:2.430 lr:9.0e-07 updt_s:5.018 data_s:0.020
+Training:   0%|          | 36/10000 [03:24<13:46:06,  4.97s/step]INFO 2026-06-22 07:41:18 ot_train.py:489 step:36 smpl:9K ep:2 epch:0.01 loss:0.264 grdn:3.035 lr:9.2e-07 updt_s:4.990 data_s:0.020
+Training:   0%|          | 37/10000 [03:29<13:45:13,  4.97s/step]INFO 2026-06-22 07:41:22 ot_train.py:489 step:37 smpl:9K ep:3 epch:0.01 loss:0.368 grdn:4.288 lr:9.5e-07 updt_s:4.932 data_s:0.020
+Training:   0%|          | 38/10000 [03:34<13:42:23,  4.95s/step]INFO 2026-06-22 07:41:27 ot_train.py:489 step:38 smpl:10K ep:3 epch:0.01 loss:0.349 grdn:4.091 lr:9.7e-07 updt_s:4.888 data_s:0.021
+Training:   0%|          | 39/10000 [03:39<13:40:28,  4.94s/step]INFO 2026-06-22 07:41:32 ot_train.py:489 step:39 smpl:10K ep:3 epch:0.01 loss:0.292 grdn:3.622 lr:1.0e-06 updt_s:4.889 data_s:0.021
+Training:   0%|          | 40/10000 [03:44<13:38:43,  4.93s/step]INFO 2026-06-22 07:41:37 ot_train.py:489 step:40 smpl:10K ep:3 epch:0.01 loss:0.269 grdn:3.745 lr:1.0e-06 updt_s:4.882 data_s:0.020
+Training:   0%|          | 41/10000 [03:49<13:37:38,  4.93s/step]INFO 2026-06-22 07:41:42 ot_train.py:489 step:41 smpl:10K ep:3 epch:0.01 loss:0.225 grdn:3.415 lr:1.0e-06 updt_s:4.886 data_s:0.020
+Training:   0%|          | 42/10000 [03:54<13:37:39,  4.93s/step]INFO 2026-06-22 07:41:47 ot_train.py:489 step:42 smpl:11K ep:3 epch:0.01 loss:0.313 grdn:3.964 lr:1.1e-06 updt_s:4.899 data_s:0.023
+Training:   0%|          | 43/10000 [03:59<13:36:35,  4.92s/step]INFO 2026-06-22 07:41:52 ot_train.py:489 step:43 smpl:11K ep:3 epch:0.01 loss:0.256 grdn:3.933 lr:1.1e-06 updt_s:4.886 data_s:0.015
+Training:   0%|          | 44/10000 [04:04<13:37:06,  4.92s/step]INFO 2026-06-22 07:41:57 ot_train.py:489 step:44 smpl:11K ep:3 epch:0.01 loss:0.223 grdn:3.153 lr:1.1e-06 updt_s:4.906 data_s:0.021
+Training:   0%|          | 45/10000 [04:09<13:40:37,  4.95s/step]INFO 2026-06-22 07:42:02 ot_train.py:489 step:45 smpl:12K ep:3 epch:0.01 loss:0.212 grdn:3.060 lr:1.1e-06 updt_s:4.969 data_s:0.021
+Training:   0%|          | 46/10000 [04:13<13:38:58,  4.94s/step]INFO 2026-06-22 07:42:07 ot_train.py:489 step:46 smpl:12K ep:3 epch:0.01 loss:0.273 grdn:3.424 lr:1.2e-06 updt_s:4.887 data_s:0.021
+Training:   0%|          | 47/10000 [04:18<13:38:43,  4.94s/step]INFO 2026-06-22 07:42:12 ot_train.py:489 step:47 smpl:12K ep:3 epch:0.01 loss:0.236 grdn:3.244 lr:1.2e-06 updt_s:4.906 data_s:0.019
+Training:   0%|          | 48/10000 [04:23<13:37:16,  4.93s/step]INFO 2026-06-22 07:42:17 ot_train.py:489 step:48 smpl:12K ep:3 epch:0.01 loss:0.276 grdn:3.555 lr:1.2e-06 updt_s:4.888 data_s:0.014
+Training:   0%|          | 49/10000 [04:28<13:36:24,  4.92s/step]INFO 2026-06-22 07:42:22 ot_train.py:489 step:49 smpl:13K ep:3 epch:0.01 loss:0.218 grdn:2.708 lr:1.2e-06 updt_s:4.886 data_s:0.020
+Training:   0%|          | 50/10000 [04:33<13:35:59,  4.92s/step]INFO 2026-06-22 07:42:26 ot_train.py:489 step:50 smpl:13K ep:3 epch:0.01 loss:0.175 grdn:1.947 lr:1.3e-06 updt_s:4.889 data_s:0.020
+Training:   1%|          | 51/10000 [04:38<13:35:31,  4.92s/step]INFO 2026-06-22 07:42:31 ot_train.py:489 step:51 smpl:13K ep:4 epch:0.01 loss:0.211 grdn:1.413 lr:1.3e-06 updt_s:4.885 data_s:0.021
+Training:   1%|          | 52/10000 [04:43<13:34:57,  4.92s/step]INFO 2026-06-22 07:42:36 ot_train.py:489 step:52 smpl:13K ep:4 epch:0.01 loss:0.200 grdn:1.374 lr:1.3e-06 updt_s:4.883 data_s:0.020
+Training:   1%|          | 53/10000 [04:48<13:38:36,  4.94s/step]INFO 2026-06-22 07:42:41 ot_train.py:489 step:53 smpl:14K ep:4 epch:0.01 loss:0.170 grdn:1.392 lr:1.3e-06 updt_s:4.965 data_s:0.019
+Training:   1%|          | 54/10000 [04:53<13:43:25,  4.97s/step]INFO 2026-06-22 07:42:46 ot_train.py:489 step:54 smpl:14K ep:4 epch:0.01 loss:0.177 grdn:1.275 lr:1.4e-06 updt_s:5.015 data_s:0.015
+Training:   1%|          | 55/10000 [04:58<13:40:33,  4.95s/step]INFO 2026-06-22 07:42:51 ot_train.py:489 step:55 smpl:14K ep:4 epch:0.01 loss:0.211 grdn:1.278 lr:1.4e-06 updt_s:4.884 data_s:0.022
+Training:   1%|          | 56/10000 [05:03<13:44:30,  4.97s/step]INFO 2026-06-22 07:42:56 ot_train.py:489 step:56 smpl:14K ep:4 epch:0.01 loss:0.150 grdn:0.876 lr:1.4e-06 updt_s:5.006 data_s:0.020
+Training:   1%|          | 57/10000 [05:08<13:41:20,  4.96s/step]INFO 2026-06-22 07:43:01 ot_train.py:489 step:57 smpl:15K ep:4 epch:0.01 loss:0.192 grdn:1.189 lr:1.4e-06 updt_s:4.887 data_s:0.019
+Training:   1%|          | 58/10000 [05:13<13:39:08,  4.94s/step]INFO 2026-06-22 07:43:06 ot_train.py:489 step:58 smpl:15K ep:4 epch:0.01 loss:0.166 grdn:1.006 lr:1.5e-06 updt_s:4.890 data_s:0.018
+Training:   1%|          | 59/10000 [05:18<13:37:35,  4.93s/step]INFO 2026-06-22 07:43:11 ot_train.py:489 step:59 smpl:15K ep:4 epch:0.01 loss:0.172 grdn:1.114 lr:1.5e-06 updt_s:4.889 data_s:0.019
+Training:   1%|          | 60/10000 [05:23<13:36:25,  4.93s/step]INFO 2026-06-22 07:43:16 ot_train.py:489 step:60 smpl:15K ep:4 epch:0.01 loss:0.156 grdn:0.844 lr:1.5e-06 updt_s:4.891 data_s:0.016
+Training:   1%|          | 61/10000 [05:27<13:35:26,  4.92s/step]INFO 2026-06-22 07:43:21 ot_train.py:489 step:61 smpl:16K ep:4 epch:0.01 loss:0.204 grdn:1.128 lr:1.5e-06 updt_s:4.884 data_s:0.021
+Training:   1%|          | 62/10000 [05:32<13:40:51,  4.96s/step]INFO 2026-06-22 07:43:26 ot_train.py:489 step:62 smpl:16K ep:4 epch:0.01 loss:0.201 grdn:1.588 lr:1.6e-06 updt_s:5.013 data_s:0.015
+Training:   1%|          | 63/10000 [05:37<13:41:42,  4.96s/step]INFO 2026-06-22 07:43:31 ot_train.py:489 step:63 smpl:16K ep:4 epch:0.01 loss:0.227 grdn:1.711 lr:1.6e-06 updt_s:4.949 data_s:0.020
+Training:   1%|          | 64/10000 [05:42<13:39:22,  4.95s/step]INFO 2026-06-22 07:43:36 ot_train.py:489 step:64 smpl:16K ep:4 epch:0.01 loss:0.169 grdn:1.322 lr:1.6e-06 updt_s:4.888 data_s:0.023
+Training:   1%|          | 65/10000 [05:47<13:38:08,  4.94s/step]INFO 2026-06-22 07:43:41 ot_train.py:489 step:65 smpl:17K ep:5 epch:0.01 loss:0.172 grdn:1.011 lr:1.6e-06 updt_s:4.899 data_s:0.020
+Training:   1%|          | 66/10000 [05:52<13:36:51,  4.93s/step]INFO 2026-06-22 07:43:46 ot_train.py:489 step:66 smpl:17K ep:5 epch:0.01 loss:0.174 grdn:1.065 lr:1.7e-06 updt_s:4.894 data_s:0.017
+Training:   1%|          | 67/10000 [05:57<13:35:45,  4.93s/step]INFO 2026-06-22 07:43:51 ot_train.py:489 step:67 smpl:17K ep:5 epch:0.01 loss:0.177 grdn:1.266 lr:1.7e-06 updt_s:4.888 data_s:0.020
+Training:   1%|          | 68/10000 [06:02<13:34:41,  4.92s/step]INFO 2026-06-22 07:43:55 ot_train.py:489 step:68 smpl:17K ep:5 epch:0.01 loss:0.145 grdn:0.931 lr:1.7e-06 updt_s:4.888 data_s:0.014
+Training:   1%|          | 69/10000 [06:07<13:34:05,  4.92s/step]INFO 2026-06-22 07:44:00 ot_train.py:489 step:69 smpl:18K ep:5 epch:0.01 loss:0.169 grdn:1.062 lr:1.7e-06 updt_s:4.886 data_s:0.020
+Training:   1%|          | 70/10000 [06:12<13:33:47,  4.92s/step]INFO 2026-06-22 07:44:05 ot_train.py:489 step:70 smpl:18K ep:5 epch:0.01 loss:0.220 grdn:1.551 lr:1.8e-06 updt_s:4.889 data_s:0.019
+Training:   1%|          | 71/10000 [06:17<13:33:26,  4.92s/step]INFO 2026-06-22 07:44:10 ot_train.py:489 step:71 smpl:18K ep:5 epch:0.01 loss:0.140 grdn:1.151 lr:1.8e-06 updt_s:4.890 data_s:0.016
+Training:   1%|          | 72/10000 [06:22<13:35:50,  4.93s/step]INFO 2026-06-22 07:44:15 ot_train.py:489 step:72 smpl:18K ep:5 epch:0.01 loss:0.135 grdn:1.105 lr:1.8e-06 updt_s:4.937 data_s:0.023
+Training:   1%|          | 73/10000 [06:27<13:35:04,  4.93s/step]INFO 2026-06-22 07:44:20 ot_train.py:489 step:73 smpl:19K ep:5 epch:0.01 loss:0.113 grdn:0.938 lr:1.8e-06 updt_s:4.889 data_s:0.022
+Training:   1%|          | 74/10000 [06:32<13:34:14,  4.92s/step]INFO 2026-06-22 07:44:25 ot_train.py:489 step:74 smpl:19K ep:5 epch:0.01 loss:0.142 grdn:1.019 lr:1.9e-06 updt_s:4.886 data_s:0.019
+Training:   1%|          | 75/10000 [06:36<13:33:38,  4.92s/step]INFO 2026-06-22 07:44:30 ot_train.py:489 step:75 smpl:19K ep:5 epch:0.01 loss:0.181 grdn:1.243 lr:1.9e-06 updt_s:4.887 data_s:0.019
+Training:   1%|          | 76/10000 [06:41<13:33:29,  4.92s/step]INFO 2026-06-22 07:44:35 ot_train.py:489 step:76 smpl:19K ep:5 epch:0.01 loss:0.155 grdn:1.181 lr:1.9e-06 updt_s:4.887 data_s:0.025
+Training:   1%|          | 77/10000 [06:46<13:33:02,  4.92s/step]INFO 2026-06-22 07:44:40 ot_train.py:489 step:77 smpl:20K ep:5 epch:0.01 loss:0.123 grdn:1.086 lr:1.9e-06 updt_s:4.884 data_s:0.021
+Training:   1%|          | 78/10000 [06:51<13:33:06,  4.92s/step]INFO 2026-06-22 07:44:45 ot_train.py:489 step:78 smpl:20K ep:5 epch:0.01 loss:0.144 grdn:1.009 lr:2.0e-06 updt_s:4.893 data_s:0.020
+Training:   1%|          | 79/10000 [06:56<13:32:43,  4.92s/step]INFO 2026-06-22 07:44:50 ot_train.py:489 step:79 smpl:20K ep:5 epch:0.01 loss:0.112 grdn:0.770 lr:2.0e-06 updt_s:4.885 data_s:0.021
+Training:   1%|          | 80/10000 [07:01<13:34:53,  4.93s/step]INFO 2026-06-22 07:44:54 ot_train.py:489 step:80 smpl:20K ep:6 epch:0.02 loss:0.178 grdn:1.187 lr:2.0e-06 updt_s:4.935 data_s:0.020
+Training:   1%|          | 81/10000 [07:06<13:39:36,  4.96s/step]INFO 2026-06-22 07:44:59 ot_train.py:489 step:81 smpl:21K ep:6 epch:0.02 loss:0.146 grdn:0.854 lr:2.0e-06 updt_s:5.000 data_s:0.019
+Training:   1%|          | 82/10000 [07:11<13:37:14,  4.94s/step]INFO 2026-06-22 07:45:04 ot_train.py:489 step:82 smpl:21K ep:6 epch:0.02 loss:0.105 grdn:0.957 lr:2.1e-06 updt_s:4.886 data_s:0.019
+Training:   1%|          | 83/10000 [07:16<13:35:53,  4.94s/step]INFO 2026-06-22 07:45:09 ot_train.py:489 step:83 smpl:21K ep:6 epch:0.02 loss:0.143 grdn:0.754 lr:2.1e-06 updt_s:4.894 data_s:0.019
+Training:   1%|          | 84/10000 [07:21<13:34:46,  4.93s/step]INFO 2026-06-22 07:45:14 ot_train.py:489 step:84 smpl:22K ep:6 epch:0.02 loss:0.126 grdn:0.843 lr:2.1e-06 updt_s:4.890 data_s:0.020
+Training:   1%|          | 85/10000 [07:26<13:34:08,  4.93s/step]INFO 2026-06-22 07:45:19 ot_train.py:489 step:85 smpl:22K ep:6 epch:0.02 loss:0.141 grdn:0.787 lr:2.1e-06 updt_s:4.890 data_s:0.021
+Training:   1%|          | 86/10000 [07:31<13:32:55,  4.92s/step]INFO 2026-06-22 07:45:24 ot_train.py:489 step:86 smpl:22K ep:6 epch:0.02 loss:0.120 grdn:0.796 lr:2.2e-06 updt_s:4.883 data_s:0.015
+Training:   1%|          | 87/10000 [07:36<13:32:29,  4.92s/step]INFO 2026-06-22 07:45:29 ot_train.py:489 step:87 smpl:22K ep:6 epch:0.02 loss:0.149 grdn:0.838 lr:2.2e-06 updt_s:4.887 data_s:0.020
+Training:   1%|          | 88/10000 [07:41<13:31:58,  4.92s/step]INFO 2026-06-22 07:45:34 ot_train.py:489 step:88 smpl:23K ep:6 epch:0.02 loss:0.132 grdn:0.578 lr:2.2e-06 updt_s:4.883 data_s:0.021
+Training:   1%|          | 89/10000 [07:45<13:34:22,  4.93s/step]INFO 2026-06-22 07:45:39 ot_train.py:489 step:89 smpl:23K ep:6 epch:0.02 loss:0.101 grdn:0.771 lr:2.2e-06 updt_s:4.939 data_s:0.020
+Training:   1%|          | 90/10000 [07:50<13:35:27,  4.94s/step]INFO 2026-06-22 07:45:44 ot_train.py:489 step:90 smpl:23K ep:6 epch:0.02 loss:0.114 grdn:0.520 lr:2.3e-06 updt_s:4.926 data_s:0.022
+Training:   1%|          | 91/10000 [07:55<13:33:59,  4.93s/step]INFO 2026-06-22 07:45:49 ot_train.py:489 step:91 smpl:23K ep:6 epch:0.02 loss:0.104 grdn:0.595 lr:2.3e-06 updt_s:4.884 data_s:0.019
+Training:   1%|          | 92/10000 [08:00<13:33:04,  4.92s/step]INFO 2026-06-22 07:45:54 ot_train.py:489 step:92 smpl:24K ep:6 epch:0.02 loss:0.114 grdn:0.597 lr:2.3e-06 updt_s:4.883 data_s:0.024
+Training:   1%|          | 93/10000 [08:05<13:32:31,  4.92s/step]INFO 2026-06-22 07:45:59 ot_train.py:489 step:93 smpl:24K ep:6 epch:0.02 loss:0.117 grdn:0.681 lr:2.3e-06 updt_s:4.889 data_s:0.019
+Training:   1%|          | 94/10000 [08:10<13:31:57,  4.92s/step]INFO 2026-06-22 07:46:03 ot_train.py:489 step:94 smpl:24K ep:7 epch:0.02 loss:0.128 grdn:0.568 lr:2.4e-06 updt_s:4.886 data_s:0.019
+Training:   1%|          | 95/10000 [08:15<13:31:55,  4.92s/step]INFO 2026-06-22 07:46:08 ot_train.py:489 step:95 smpl:24K ep:7 epch:0.02 loss:0.111 grdn:0.474 lr:2.4e-06 updt_s:4.890 data_s:0.023
+Training:   1%|          | 96/10000 [08:20<13:31:21,  4.92s/step]INFO 2026-06-22 07:46:13 ot_train.py:489 step:96 smpl:25K ep:7 epch:0.02 loss:0.106 grdn:0.935 lr:2.4e-06 updt_s:4.881 data_s:0.021
+Training:   1%|          | 97/10000 [08:25<13:31:11,  4.91s/step]INFO 2026-06-22 07:46:18 ot_train.py:489 step:97 smpl:25K ep:7 epch:0.02 loss:0.109 grdn:0.460 lr:2.4e-06 updt_s:4.886 data_s:0.022
+Training:   1%|          | 98/10000 [08:30<13:31:08,  4.92s/step]INFO 2026-06-22 07:46:23 ot_train.py:489 step:98 smpl:25K ep:7 epch:0.02 loss:0.086 grdn:0.327 lr:2.5e-06 updt_s:4.892 data_s:0.018
+Training:   1%|          | 99/10000 [08:35<13:32:58,  4.93s/step]INFO 2026-06-22 07:46:28 ot_train.py:489 step:99 smpl:25K ep:7 epch:0.02 loss:0.084 grdn:0.489 lr:2.5e-06 updt_s:4.929 data_s:0.019
+Training:   1%|          | 100/10000 [08:40<13:32:09,  4.92s/step]INFO 2026-06-22 07:46:33 ot_train.py:489 step:100 smpl:26K ep:7 epch:0.02 loss:0.101 grdn:0.548 lr:2.5e-06 updt_s:4.884 data_s:0.023
+Training:   1%|          | 101/10000 [08:45<13:31:26,  4.92s/step]INFO 2026-06-22 07:46:38 ot_train.py:489 step:101 smpl:26K ep:7 epch:0.02 loss:0.091 grdn:0.407 lr:2.5e-06 updt_s:4.884 data_s:0.020
+Traceback (most recent call last):
+  File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank5]:     sys.exit(main())
+[rank5]:              ~~~~^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank5]:     train()
+[rank5]:     ~~~~~^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank5]:     response = fn(cfg, *args, **kwargs)
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank5]:     batch = next(dl_iter)
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank5]:     yield next(iterator)
+[rank5]:           ~~~~^^^^^^^^^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank5]:     next_batch = next(dataloader_iter)
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank5]:     data = self._next_data()
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank5]:     return self._process_data(data, worker_id)
+[rank5]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank5]:     data.reraise()
+[rank5]:     ~~~~~~~~~~~~^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank5]:     raise exception
+[rank5]: OSError: Caught OSError in DataLoader worker process 6.
+[rank5]: Original Traceback (most recent call last):
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank5]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank5]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank5]:             ~~~~~~~~~~~~^^^^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank5]:     return self._datasets[dataset_idx][local_idx]
+[rank5]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank5]:     return reader.get_item(idx)
+[rank5]:            ~~~~~~~~~~~~~~~^^^^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank5]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank5]:     return dict(f.result() for f in futures)
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank5]:     return dict(f.result() for f in futures)
+[rank5]:                 ~~~~~~~~^^
+[rank5]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank5]:     return self.__get_result()
+[rank5]:            ~~~~~~~~~~~~~~~~~^^
+[rank5]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank5]:     raise self._exception
+[rank5]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank5]:     result = self.fn(*self.args, **self.kwargs)
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank5]:     frames = decode_video_frames(
+[rank5]:         video_path,
+[rank5]:     ...<3 lines>...
+[rank5]:         return_uint8=self._return_uint8,
+[rank5]:     )
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank5]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank5]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank5]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank5]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank5]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank5]:         self._decoder, frame_indices=indices
+[rank5]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:     )
+[rank5]:     ^
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank5]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank5]:     return self._op(*args, **kwargs)
+[rank5]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank5]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank5]:     return self.f.read(*args, **kwargs)
+[rank5]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank5]: OSError: [Errno 107] Transport endpoint is not connected
+
+  File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+    train()
+    ~~~~~^^
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank2]:     sys.exit(main())
+[rank2]:              ~~~~^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank2]:     train()
+[rank2]:     ~~~~~^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank2]:     response = fn(cfg, *args, **kwargs)
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank2]:     batch = next(dl_iter)
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank2]:     yield next(iterator)
+[rank2]:           ~~~~^^^^^^^^^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank2]:     next_batch = next(dataloader_iter)
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank2]:     data = self._next_data()
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank2]:     return self._process_data(data, worker_id)
+[rank2]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank2]:     data.reraise()
+[rank2]:     ~~~~~~~~~~~~^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank2]:     raise exception
+[rank2]: OSError: Caught OSError in DataLoader worker process 6.
+[rank2]: Original Traceback (most recent call last):
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank2]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank2]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank2]:             ~~~~~~~~~~~~^^^^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank2]:     return self._datasets[dataset_idx][local_idx]
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank2]:     return reader.get_item(idx)
+[rank2]:            ~~~~~~~~~~~~~~~^^^^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank2]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank2]:     return dict(f.result() for f in futures)
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank2]:     return dict(f.result() for f in futures)
+[rank2]:                 ~~~~~~~~^^
+[rank2]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank2]:     return self.__get_result()
+[rank2]:            ~~~~~~~~~~~~~~~~~^^
+[rank2]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank2]:     raise self._exception
+[rank2]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank2]:     result = self.fn(*self.args, **self.kwargs)
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank2]:     frames = decode_video_frames(
+[rank2]:         video_path,
+[rank2]:     ...<3 lines>...
+[rank2]:         return_uint8=self._return_uint8,
+[rank2]:     )
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank2]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank2]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank2]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank2]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank2]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         self._decoder, frame_indices=indices
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank2]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank2]:     return self._op(*args, **kwargs)
+[rank2]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank2]:     return self.f.read(*args, **kwargs)
+[rank2]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]: OSError: [Errno 107] Transport endpoint is not connected
+
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank7]:     sys.exit(main())
+[rank7]:              ~~~~^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank7]:     train()
+[rank7]:     ~~~~~^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank7]:     response = fn(cfg, *args, **kwargs)
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank7]:     batch = next(dl_iter)
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank7]:     yield next(iterator)
+[rank7]:           ~~~~^^^^^^^^^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank7]:     next_batch = next(dataloader_iter)
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank7]:     data = self._next_data()
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank7]:     return self._process_data(data, worker_id)
+[rank7]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank7]:     data.reraise()
+[rank7]:     ~~~~~~~~~~~~^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank7]:     raise exception
+[rank7]: ConnectionAbortedError: Caught ConnectionAbortedError in DataLoader worker process 6.
+[rank7]: Original Traceback (most recent call last):
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank7]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank7]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank7]:             ~~~~~~~~~~~~^^^^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank7]:     return self._datasets[dataset_idx][local_idx]
+[rank7]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank7]:     return reader.get_item(idx)
+[rank7]:            ~~~~~~~~~~~~~~~^^^^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank7]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank7]:     return dict(f.result() for f in futures)
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank7]:     return dict(f.result() for f in futures)
+[rank7]:                 ~~~~~~~~^^
+[rank7]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank7]:     return self.__get_result()
+[rank7]:            ~~~~~~~~~~~~~~~~~^^
+[rank7]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank7]:     raise self._exception
+[rank7]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank7]:     result = self.fn(*self.args, **self.kwargs)
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank7]:     frames = decode_video_frames(
+[rank7]:         video_path,
+[rank7]:     ...<3 lines>...
+[rank7]:         return_uint8=self._return_uint8,
+[rank7]:     )
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank7]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank7]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank7]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank7]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank7]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank7]:         self._decoder, frame_indices=indices
+[rank7]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:     )
+[rank7]:     ^
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank7]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank7]:     return self._op(*args, **kwargs)
+[rank7]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank7]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank7]:     return self.f.read(*args, **kwargs)
+[rank7]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank7]: ConnectionAbortedError: [Errno 103] Software caused connection abort
+
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank6]:     sys.exit(main())
+[rank6]:              ~~~~^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank6]:     train()
+[rank6]:     ~~~~~^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank6]:     response = fn(cfg, *args, **kwargs)
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank6]:     batch = next(dl_iter)
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank6]:     yield next(iterator)
+[rank6]:           ~~~~^^^^^^^^^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank6]:     next_batch = next(dataloader_iter)
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank6]:     data = self._next_data()
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank6]:     return self._process_data(data, worker_id)
+[rank6]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank6]:     data.reraise()
+[rank6]:     ~~~~~~~~~~~~^^
+[rank6]:   File [rank3]: Traceback (most recent call last):
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank3]:     sys.exit(main())
+[rank3]:              ~~~~^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank3]:     train()
+[rank3]:     ~~~~~^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank3]:     response = fn(cfg, *args, **kwargs)
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank3]:     batch = next(dl_iter)
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank3]:     yield next(iterator)
+[rank3]:           ~~~~^^^^^^^^^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank3]:     next_batch = next(dataloader_iter)
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank3]:     data = self._next_data()
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank3]:     return self._process_data(data, worker_id)
+[rank3]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank3]:     data.reraise()
+[rank3]:     ~~~~~~~~~~~~^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank3]:     raise exception
+[rank3]: ConnectionAbortedError: Caught ConnectionAbortedError in DataLoader worker process 6.
+[rank3]: Original Traceback (most recent call last):
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank3]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank3]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank3]:             ~~~~~~~~~~~~^^^^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank3]:     return self._datasets[dataset_idx][local_idx]
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank3]:     return reader.get_item(idx)
+[rank3]:            ~~~~~~~~~~~~~~~^^^^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank3]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank3]:     return dict(f.result() for f in futures)
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank3]:     return dict(f.result() for f in futures)
+[rank3]:                 ~~~~~~~~^^
+[rank3]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank3]:     return self.__get_result()
+[rank3]:            ~~~~~~~~~~~~~~~~~^^
+[rank3]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank3]:     raise self._exception
+[rank3]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank3]:     result = self.fn(*self.args, **self.kwargs)
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank3]:     frames = decode_video_frames(
+[rank3]:         video_path,
+[rank3]:     ...<3 lines>...
+[rank3]:         return_uint8=self._return_uint8,
+[rank3]:     )
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank3]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank3]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank3]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank3]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank3]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         self._decoder, frame_indices=indices
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank3]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank3]:     return self._op(*args, **kwargs)
+[rank3]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank3]:     return self.f.read(*args, **kwargs)
+[rank3]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]: ConnectionAbortedError: [Errno 103] Software caused connection abort
+
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank1]:     sys.exit(main())
+[rank1]:              ~~~~^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank1]:     train()
+[rank1]:     ~~~~~^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank1]:     response = fn(cfg, *args, **kwargs)
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank1]:     batch = next(dl_iter)
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank1]:     yield next(iterator)
+[rank1]:           ~~~~^^^^^^^^^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank1]:     next_batch = next(dataloader_iter)
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank1]:     data = self._next_data()
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank1]:     return self._process_data(data, worker_id)
+[rank1]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank1]:     data.reraise()
+[rank1]:     ~~~~~~~~~~~~^^
+[rank1]:   File   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+    response = fn(cfg, *args, **kwargs)
+"/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank6]:     raise exception
+[rank6]: ConnectionAbortedError: Caught ConnectionAbortedError in DataLoader worker process 6.
+[rank6]: Original Traceback (most recent call last):
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank6]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank6]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank6]:             ~~~~~~~~~~~~^^^^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank6]:     return self._datasets[dataset_idx][local_idx]
+[rank6]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank6]:     return reader.get_item(idx)
+[rank6]:            ~~~~~~~~~~~~~~~^^^^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank6]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank6]:     return dict(f.result() for f in futures)
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank6]:     return dict(f.result() for f in futures)
+[rank6]:                 ~~~~~~~~^^
+[rank6]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank6]:     return self.__get_result()
+[rank6]:            ~~~~~~~~~~~~~~~~~^^
+[rank6]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank6]:     raise self._exception
+[rank6]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank6]:     result = self.fn(*self.args, **self.kwargs)
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank6]:     frames = decode_video_frames(
+[rank6]:         video_path,
+[rank6]:     ...<3 lines>...
+[rank6]:         return_uint8=self._return_uint8,
+[rank6]:     )
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank6]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank6]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank6]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank6]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank6]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank6]:         self._decoder, frame_indices=indices
+[rank6]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:     )
+[rank6]:     ^
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank6]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank6]:     return self._op(*args, **kwargs)
+[rank6]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank6]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank6]:     return self.f.read(*args, **kwargs)
+[rank6]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank6]: ConnectionAbortedError: [Errno 103] Software caused connection abort
+
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank4]:     sys.exit(main())
+[rank4]:              ~~~~^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank4]:     train()
+[rank4]:     ~~~~~^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank4]:     response = fn(cfg, *args, **kwargs)
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank4]:     batch = next(dl_iter)
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank4]:     yield next(iterator)
+[rank4]:           ~~~~^^^^^^^^^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank4]:     next_batch = next(dataloader_iter)
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank4]:     data = self._next_data()
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank4]:     return self._process_data(data, worker_id)
+[rank4]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank4]:     data.reraise()
+[rank4]:     ~~~~~~~~~~~~^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank4]:     raise exception
+[rank4]: ConnectionAbortedError: Caught ConnectionAbortedError in DataLoader worker process 6.
+[rank4]: Original Traceback (most recent call last):
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank4]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank4]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank4]:             ~~~~~~~~~~~~^^^^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank4]:     return self._datasets[dataset_idx][local_idx]
+[rank4]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank4]:     return reader.get_item(idx)
+[rank4]:            ~~~~~~~~~~~~~~~^^^^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank4]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank4]:     return dict(f.result() for f in futures)
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank4]:     return dict(f.result() for f in futures)
+[rank4]:                 ~~~~~~~~^^
+[rank4]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank4]:     return self.__get_result()
+[rank4]:            ~~~~~~~~~~~~~~~~~^^
+[rank4]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank4]:     raise self._exception
+[rank4]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank4]:     result = self.fn(*self.args, **self.kwargs)
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank4]:     frames = decode_video_frames(
+[rank4]:         video_path,
+[rank4]:     ...<3 lines>...
+[rank4]:         return_uint8=self._return_uint8,
+[rank4]:     )
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank4]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank4]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank4]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank4]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank4]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank4]:         self._decoder, frame_indices=indices
+[rank4]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:     )
+[rank4]:     ^
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank4]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank4]:     return self._op(*args, **kwargs)
+[rank4]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank4]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank4]:     return self.f.read(*args, **kwargs)
+[rank4]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank4]: ConnectionAbortedError: [Errno 103] Software caused connection abort
+
+"/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank1]:     raise exception
+[rank1]: ConnectionAbortedError: Caught ConnectionAbortedError in DataLoader worker process 6.
+[rank1]: Original Traceback (most recent call last):
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank1]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank1]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank1]:             ~~~~~~~~~~~~^^^^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank1]:     return self._datasets[dataset_idx][local_idx]
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank1]:     return reader.get_item(idx)
+[rank1]:            ~~~~~~~~~~~~~~~^^^^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank1]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank1]:     return dict(f.result() for f in futures)
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank1]:     return dict(f.result() for f in futures)
+[rank1]:                 ~~~~~~~~^^
+[rank1]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank1]:     return self.__get_result()
+[rank1]:            ~~~~~~~~~~~~~~~~~^^
+[rank1]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank1]:     raise self._exception
+[rank1]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank1]:     result = self.fn(*self.args, **self.kwargs)
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank1]:     frames = decode_video_frames(
+[rank1]:         video_path,
+[rank1]:     ...<3 lines>...
+[rank1]:         return_uint8=self._return_uint8,
+[rank1]:     )
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank1]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank1]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank1]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank1]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank1]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         self._decoder, frame_indices=indices
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank1]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank1]:     return self._op(*args, **kwargs)
+[rank1]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank1]:     return self.f.read(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]: ConnectionAbortedError: [Errno 103] Software caused connection abort
+
+  File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+    batch = next(dl_iter)
+  File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+    yield next(iterator)
+          ~~~~^^^^^^^^^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+    next_batch = next(dataloader_iter)
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+    data = self._next_data()
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+    raise exception
+ConnectionAbortedError: Caught ConnectionAbortedError in DataLoader worker process 6.
+Original Traceback (most recent call last):
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+    return self._datasets[dataset_idx][local_idx]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+    return reader.get_item(idx)
+           ~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+    video_frames = self._query_videos(query_timestamps, ep_idx)
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+    return dict(f.result() for f in futures)
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+    return dict(f.result() for f in futures)
+                ~~~~~~~~^^
+  File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+    frames = decode_video_frames(
+        video_path,
+    ...<3 lines>...
+        return_uint8=self._return_uint8,
+    )
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+    return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+  File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+    frames_batch = decoder.get_frames_at(indices=frame_indices)
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+    data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._decoder, frame_indices=indices
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+    return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+    return self.f.read(*args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+ConnectionAbortedError: [Errno 103] Software caused connection abort
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train", line 10, in <module>
+[rank0]:     sys.exit(main())
+[rank0]:              ~~~~^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 596, in main
+[rank0]:     train()
+[rank0]:     ~~~~~^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/configs/parser.py", line 320, in wrapper_inner
+[rank0]:     response = fn(cfg, *args, **kwargs)
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/scripts/lerobot_train.py", line 460, in train
+[rank0]:     batch = next(dl_iter)
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/utils/utils.py", line 291, in cycle
+[rank0]:     yield next(iterator)
+[rank0]:           ~~~~^^^^^^^^^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/data_loader.py", line 589, in __iter__
+[rank0]:     next_batch = next(dataloader_iter)
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+[rank0]:     data = self._next_data()
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1548, in _next_data
+[rank0]:     return self._process_data(data, worker_id)
+[rank0]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1586, in _process_data
+[rank0]:     data.reraise()
+[rank0]:     ~~~~~~~~~~~~^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_utils.py", line 785, in reraise
+[rank0]:     raise exception
+[rank0]: ConnectionAbortedError: Caught ConnectionAbortedError in DataLoader worker process 6.
+[rank0]: Original Traceback (most recent call last):
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 358, in _worker_loop
+[rank0]:     data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[rank0]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank0]:             ~~~~~~~~~~~~^^^^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/anyverse_dataset.py", line 230, in __getitem__
+[rank0]:     return self._datasets[dataset_idx][local_idx]
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 477, in __getitem__
+[rank0]:     return reader.get_item(idx)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 286, in get_item
+[rank0]:     video_frames = self._query_videos(query_timestamps, ep_idx)
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in _query_videos
+[rank0]:     return dict(f.result() for f in futures)
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 262, in <genexpr>
+[rank0]:     return dict(f.result() for f in futures)
+[rank0]:                 ~~~~~~~~^^
+[rank0]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+[rank0]:     return self.__get_result()
+[rank0]:            ~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank0]:     raise self._exception
+[rank0]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank0]:     result = self.fn(*self.args, **self.kwargs)
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/dataset_reader.py", line 244, in _decode_single
+[rank0]:     frames = decode_video_frames(
+[rank0]:         video_path,
+[rank0]:     ...<3 lines>...
+[rank0]:         return_uint8=self._return_uint8,
+[rank0]:     )
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 78, in decode_video_frames
+[rank0]:     return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+[rank0]:   File "/mnt/workspace/datf/lerobot/src/lerobot/datasets/video_utils.py", line 360, in decode_video_frames_torchcodec
+[rank0]:     frames_batch = decoder.get_frames_at(indices=frame_indices)
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/decoders/_video_decoder.py", line 359, in get_frames_at
+[rank0]:     data, pts_seconds, duration_seconds = core.get_frames_at_indices(
+[rank0]:                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         self._decoder, frame_indices=indices
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torchcodec/_core/ops.py", line 252, in get_frames_at_indices
+[rank0]:     return _get_frames_at_indices_tensor_input(decoder, frame_indices=frame_indices)
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/_ops.py", line 865, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/fsspec/implementations/local.py", line 470, in read
+[rank0]:     return self.f.read(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]: ConnectionAbortedError: [Errno 103] Software caused connection abort
+
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO comm 0xf6d33f0 rank 5 nRanks 8 cudaDev 5 busId 11000 - Abort START
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:160:473 [5] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO comm 0xf94b5b0 rank 7 nRanks 8 cudaDev 7 busId 17000 - Abort START
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:162:474 [7] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO comm 0xdfcf110 rank 6 nRanks 8 cudaDev 6 busId 16000 - Abort START
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:161:479 [6] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:162:474 [7] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:161:108153 [6] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO comm 0xdd80650 rank 4 nRanks 8 cudaDev 4 busId 10000 - Abort START
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:159:469 [4] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:162:474 [7] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:160:473 [5] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO comm 0xdf36e80 rank 2 nRanks 8 cudaDev 2 busId 9000 - Abort START
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:157:467 [2] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:160:473 [5] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO comm 0xeadb970 rank 3 nRanks 8 cudaDev 3 busId a000 - Abort START
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:157:467 [2] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:158:465 [3] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO comm 0xfa5af50 rank 1 nRanks 8 cudaDev 1 busId 4000 - Abort START
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:64 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:81 -> 3
+dlc1kizggafa9p9a-master-0:158:465 [3] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:156:471 [1] NCCL INFO misc/socket.cc:943 -> 3
+dlc1kizggafa9p9a-master-0:156:108157 [1] NCCL INFO misc/socket.cc:868 -> 3
+dlc1kizggafa9p9a-master-0:157:108155 [2] NCCL INFO comm 0xdf36e80 rank 2 nranks 8 cudaDev 2 busId 9000 - Abort COMPLETE
+dlc1kizggafa9p9a-master-0:160:108151 [5] NCCL INFO comm 0xf6d33f0 rank 5 nranks 8 cudaDev 5 busId 11000 - Abort COMPLETE
+dlc1kizggafa9p9a-master-0:158:108156 [3] NCCL INFO comm 0xeadb970 rank 3 nranks 8 cudaDev 3 busId a000 - Abort COMPLETE
+dlc1kizggafa9p9a-master-0:162:108152 [7] NCCL INFO comm 0xf94b5b0 rank 7 nranks 8 cudaDev 7 busId 17000 - Abort COMPLETE
+dlc1kizggafa9p9a-master-0:158:158 [3] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+dlc1kizggafa9p9a-master-0:159:108154 [4] NCCL INFO comm 0xdd80650 rank 4 nranks 8 cudaDev 4 busId 10000 - Abort COMPLETE
+dlc1kizggafa9p9a-master-0:157:157 [2] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+dlc1kizggafa9p9a-master-0:160:160 [5] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+dlc1kizggafa9p9a-master-0:162:162 [7] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+dlc1kizggafa9p9a-master-0:159:159 [4] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+dlc1kizggafa9p9a-master-0:155:155 [0] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+dlc1kizggafa9p9a-master-0:161:479 [6] NCCL INFO [Service thread] Connection closed by localRank 0
+dlc1kizggafa9p9a-master-0:156:471 [1] NCCL INFO [Service thread] Connection closed by localRank 0
+W0622 07:47:21.484000 88 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 155 closing signal SIGTERM
+W0622 07:47:21.487000 88 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 156 closing signal SIGTERM
+W0622 07:47:21.487000 88 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 158 closing signal SIGTERM
+W0622 07:47:21.487000 88 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 159 closing signal SIGTERM
+W0622 07:47:21.487000 88 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 160 closing signal SIGTERM
+W0622 07:47:21.487000 88 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 161 closing signal SIGTERM
+W0622 07:47:21.488000 88 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 162 closing signal SIGTERM
+E0622 07:47:24.620000 88 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 2 (pid: 157) of binary: /mnt/workspace/datf/lerobot/.venv/bin/python3
+Traceback (most recent call last):
+  File "/mnt/workspace/datf/lerobot/.venv/bin/accelerate", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/commands/accelerate_cli.py", line 50, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/commands/launch.py", line 1396, in launch_command
+    multi_gpu_launcher(args)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/accelerate/commands/launch.py", line 1023, in multi_gpu_launcher
+    distrib_run.run(args)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/mnt/workspace/datf/lerobot/.venv/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/mnt/workspace/datf/lerobot/.venv/bin/lerobot-train FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-06-22_07:47:24
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 155)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-06-22_07:47:24
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 156)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 156
+[3]:
+  time      : 2026-06-22_07:47:24
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 158)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-06-22_07:47:24
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 4 (local_rank: 4)
+  exitcode  : 1 (pid: 159)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2026-06-22_07:47:24
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 160)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-06-22_07:47:24
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 6 (local_rank: 6)
+  exitcode  : -15 (pid: 161)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 161
+[7]:
+  time      : 2026-06-22_07:47:24
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 162)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-06-22_07:47:21
+  host      : dlc1kizggafa9p9a-master-0
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 157)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

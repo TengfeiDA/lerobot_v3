@@ -104,6 +104,12 @@ class AdamWConfig(OptimizerConfig):
     eps: float = 1e-8
     weight_decay: float = 1e-2
     grad_clip_norm: float = 10.0
+    # Controls torch.optim.AdamW's multi-tensor (foreach) / fused implementation selection.
+    # Leave as None to let PyTorch auto-select (default, fastest). Set foreach=False to fall back
+    # to the single-tensor loop, which avoids the multi_tensor_apply kernel that can raise
+    # "CUDA driver error: invalid argument" under expandable_segments / older CUDA drivers.
+    foreach: bool | None = None
+    fused: bool | None = None
 
     def build(self, params: OptimizerParams) -> torch.optim.Optimizer:
         kwargs = asdict(self)

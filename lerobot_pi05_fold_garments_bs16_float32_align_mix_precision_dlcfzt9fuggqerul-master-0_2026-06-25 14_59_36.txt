@@ -1,0 +1,927 @@
+DLC mirror log: /mnt/workspace/datf/lerobot/outputs/dlc_logs/20260625_065138_rank0_2.log
+
+bash script start (lerobot DLC multi-node training)
+Installing uv...
+Looking in indexes: https://mirrors.cloud.aliyuncs.com/pypi/simple
+Requirement already satisfied: uv in /nasmnt/envs/cosyvoice_vllm_train/lib/python3.10/site-packages (0.9.7)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+RANK (node): 0, HF_DATASETS_CACHE: /tmp/.hf_cache/rank_0
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: chinadtf (chinadtf-anyverse) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+Config Path: /mnt/workspace/datf/lerobot/train_configs/fold_garments/pi05_fold_garments_test_bs16_float32.yaml
+Single-node NCCL: NCCL_IB_DISABLE=1, NCCL_CUMEM_HOST_ENABLE=0
+Distributed: num_machines=1, machine_rank=0, nproc_per_node=8, total_processes=8
+
+Start training with accelerate launch...
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+INFO 2026-06-25 06:52:18 ot_train.py:219 {'batch_size': 16,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': ['fold_garments.arxx5_bimanual.9.yanchangchun.20260603_161424',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_170522',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_175648',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_101344',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_112108',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_133526',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_145059',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_161322',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_165840',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_180702',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_103221',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_111325',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_112427',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_150613',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_165303',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_182015',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_132917',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_155213',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_171106',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_180138',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_144234',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_153220',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_165058',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_174535',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_103023',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_134353',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_152011',
+                         'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_160523'],
+             'return_uint8': False,
+             'revision': None,
+             'root': '/mnt/oss_data/anyverse_human_data_record/arxx5_bimanual/fold_garments_v3',
+             'stats_path': '/mnt/workspace/datf/lerobot/train_configs/fold_garments/pi05_fold_garments_test_0620_norm_stats.json',
+             'streaming': False,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec'},
+ 'env': None,
+ 'eval': {'batch_size': 50, 'n_episodes': 50, 'use_async_envs': True},
+ 'eval_freq': 20000,
+ 'job_name': 'lerobot_pi05_fold_garments_bs16_float32',
+ 'log_freq': 1,
+ 'mixed_precision': 'bf16',
+ 'num_workers': 8,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'foreach': False,
+               'fused': None,
+               'grad_clip_norm': 1.0,
+               'lr': 2.5e-05,
+               'type': 'adamw',
+               'weight_decay': 1e-10},
+ 'output_dir': 'outputs/train/2026-06-25/06-52-17_lerobot_pi05_fold_garments_bs16_float32',
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'action_expert_variant': 'gemma_300m',
+            'action_feature_names': None,
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': 'float32',
+            'empty_cameras': 0,
+            'freeze_vision_encoder': False,
+            'gradient_checkpointing': True,
+            'image_resolution': [224, 224],
+            'input_features': {'observation.images.base_0_rgb': {'shape': [3,
+                                                                           224,
+                                                                           224],
+                                                                 'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.left_wrist_0_rgb': {'shape': [3,
+                                                                                 224,
+                                                                                 224],
+                                                                       'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.right_wrist_0_rgb': {'shape': [3,
+                                                                                  224,
+                                                                                  224],
+                                                                        'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [32],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'STATE': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_inference_steps': 10,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_foreach': False,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 1.0,
+            'optimizer_lr': 2.5e-05,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': [32],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'paligemma_variant': 'gemma_2b',
+            'pretrained_path': '/mnt/workspace/datf/weights/pi05_base',
+            'private': None,
+            'push_to_hub': False,
+            'relative_exclude_joints': ['joint_7'],
+            'repo_id': None,
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 10000,
+            'scheduler_warmup_steps': 500,
+            'tags': None,
+            'time_sampling_beta_alpha': 1.5,
+            'time_sampling_beta_beta': 1.0,
+            'time_sampling_offset': 0.001,
+            'time_sampling_scale': 0.999,
+            'tokenizer_max_length': 128,
+            'train_expert_only': False,
+            'type': 'pi05',
+            'use_amp': False,
+            'use_peft': False,
+            'use_relative_actions': True},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.head': 'observation.images.base_0_rgb',
+                'observation.images.left_wrist': 'observation.images.left_wrist_0_rgb',
+                'observation.images.right_wrist': 'observation.images.right_wrist_0_rgb'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_freq': 5000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 10000,
+               'num_warmup_steps': 500,
+               'peak_lr': 2.5e-05,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 10000,
+ 'tolerance_s': 0.0001,
+ 'use_policy_training_preset': True,
+ 'wandb': {'add_tags': True,
+           'disable_artifact': True,
+           'enable': True,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-06-25 06:52:25 db_utils.py:151 Logs will be synced with wandb.
+INFO 2026-06-25 06:52:25 db_utils.py:152 Track this run --> https://wandb.ai/chinadtf-anyverse/lerobot/runs/05xllziw
+INFO 2026-06-25 06:52:25 ot_train.py:243 Creating dataset
+INFO 2026-06-25 06:52:41 /factory.py:141 Anyverse datasets were provided. Applied the following index mapping to the provided datasets: { 'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_161424': 0,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_170522': 1,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260603_175648': 2,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_101344': 3,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_112108': 4,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_133526': 5,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_145059': 6,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_161322': 7,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_165840': 8,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260604_180702': 9,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_103221': 10,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_111325': 11,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_112427': 12,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_150613': 13,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_165303': 14,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260605_182015': 15,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_132917': 16,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_155213': 17,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_171106': 18,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260608_180138': 19,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_144234': 20,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_153220': 21,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_165058': 22,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260609_174535': 23,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_103023': 24,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_134353': 25,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_152011': 26,
+  'fold_garments.arxx5_bimanual.9.yanchangchun.20260610_160523': 27}
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO cudaDriverVersion 12040
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Bootstrap: Using eth0:22.26.97.163<0>
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NCCL version 2.28.9+cuda12.9
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Comm config Blocking set to 1
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO ncclCommInitRankConfig comm 0xfedda60 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Skipping symmetric kernel 28 which requires driver 12070
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Skipping symmetric kernel 31 which requires driver 12070
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NCCL_NET_PLUGIN set by environment to none
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO transport/net_ib.cc:852 -> 3
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Failed to initialize NET plugin IB
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NET/Socket : Using [0]eth0:22.26.97.163<0> [1]eth1:22.26.100.98<0> [2]eth2:22.26.111.196<0> [3]eth3:22.26.96.75<0>
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Initialized NET plugin Socket
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Assigned NET plugin Socket to comm
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Using network Socket
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO ncclCommInitRankConfig comm 0xf17e260 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 9000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO ncclCommInitRankConfig comm 0xe5d5bb0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 4000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO ncclCommInitRankConfig comm 0xe517070 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId a000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO ncclCommInitRankConfig comm 0xe6d3550 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId 16000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO ncclCommInitRankConfig comm 0xe19d000 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId 10000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO ncclCommInitRankConfig comm 0xf36d6c0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId 17000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO ncclCommInitRankConfig comm 0xeaff1a0 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId 11000 commId 0xbf33d583e062317e - Init START
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO RAS client listening socket at ::1<28028>
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Bootstrap timings total 0.004267 (create 0.000021, send 0.000056, recv 0.003482, ring 0.000354, delay 0.000001)
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Bootstrap timings total 0.245015 (create 0.000029, send 0.000089, recv 0.221179, ring 0.000437, delay 0.000001)
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Bootstrap timings total 0.000758 (create 0.000081, send 0.000049, recv 0.000059, ring 0.000328, delay 0.000001)
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Bootstrap timings total 0.000918 (create 0.000081, send 0.000072, recv 0.000069, ring 0.000431, delay 0.000001)
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Bootstrap timings total 0.007379 (create 0.000021, send 0.000061, recv 0.006116, ring 0.000934, delay 0.000001)
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Bootstrap timings total 0.001319 (create 0.000017, send 0.000070, recv 0.000627, ring 0.000109, delay 0.000000)
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Bootstrap timings total 0.023971 (create 0.000035, send 0.000103, recv 0.000121, ring 0.023371, delay 0.000000)
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Bootstrap timings total 0.048653 (create 0.000026, send 0.000105, recv 0.041281, ring 0.006939, delay 0.000000)
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 6 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NVLS multicast support is not available on dev 6 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 7 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NVLS multicast support is not available on dev 7 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 5 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NVLS multicast support is not available on dev 5 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 4 is 46-91. (GPU affinity = 46-91 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NVLS multicast support is not available on dev 4 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NVLS multicast support is not available on dev 3 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NVLS multicast support is not available on dev 1 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is 0-45. (GPU affinity = 0-45 ; CPU affinity = 0-91).
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NVLS multicast support is not available on dev 2 (NVLS_NCHANNELS 0)
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO comm 0xfedda60 rank 0 nRanks 8 nNodes 1 localRanks 8 localRank 0 MNNVL 0
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO comm 0xe5d5bb0 rank 1 nRanks 8 nNodes 1 localRanks 8 localRank 1 MNNVL 0
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO comm 0xf17e260 rank 2 nRanks 8 nNodes 1 localRanks 8 localRank 2 MNNVL 0
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO comm 0xf36d6c0 rank 7 nRanks 8 nNodes 1 localRanks 8 localRank 7 MNNVL 0
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO comm 0xe517070 rank 3 nRanks 8 nNodes 1 localRanks 8 localRank 3 MNNVL 0
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO comm 0xeaff1a0 rank 5 nRanks 8 nNodes 1 localRanks 8 localRank 5 MNNVL 0
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO comm 0xe6d3550 rank 6 nRanks 8 nNodes 1 localRanks 8 localRank 6 MNNVL 0
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO comm 0xe19d000 rank 4 nRanks 8 nNodes 1 localRanks 8 localRank 4 MNNVL 0
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 00/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 01/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 02/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 03/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 04/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 05/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Trees [0] 3/-1/-1->1->0 [1] 3/-1/-1->1->0 [2] 3/-1/-1->1->0 [3] 3/-1/-1->1->0 [4] 3/-1/-1->1->0 [5] 3/-1/-1->1->0 [6] 3/-1/-1->1->0 [7] 3/-1/-1->1->0 [8] 3/-1/-1->1->0 [9] 3/-1/-1->1->0 [10] 3/-1/-1->1->0 [11] 3/-1/-1->1->0 [12] 3/-1/-1->1->0 [13] 3/-1/-1->1->0 [14] 3/-1/-1->1->0 [15] 3/-1/-1->1->0 [16] 3/-1/-1->1->0 [17] 3/-1/-1->1->0 [18] 3/-1/-1->1->0 [19] 3/-1/-1->1->0 [20] 3/-1/-1->1->0 [21] 3/-1/-1->1->0 [22] 3/-1/-1->1->0 [23] 3/-1/-1->1->0
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 06/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 07/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Trees [0] 5/-1/-1->2->3 [1] 5/-1/-1->2->3 [2] 5/-1/-1->2->3 [3] 5/-1/-1->2->3 [4] 5/-1/-1->2->3 [5] 5/-1/-1->2->3 [6] 5/-1/-1->2->3 [7] 5/-1/-1->2->3 [8] 5/-1/-1->2->3 [9] 5/-1/-1->2->3 [10] 5/-1/-1->2->3 [11] 5/-1/-1->2->3 [12] 5/-1/-1->2->3 [13] 5/-1/-1->2->3 [14] 5/-1/-1->2->3 [15] 5/-1/-1->2->3 [16] 5/-1/-1->2->3 [17] 5/-1/-1->2->3 [18] 5/-1/-1->2->3 [19] 5/-1/-1->2->3 [20] 5/-1/-1->2->3 [21] 5/-1/-1->2->3 [22] 5/-1/-1->2->3 [23] 5/-1/-1->2->3
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO NCCL_MIN_NCHANNELS set by environment to 4.
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 08/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 09/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 10/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Trees [0] 2/-1/-1->3->1 [1] 2/-1/-1->3->1 [2] 2/-1/-1->3->1 [3] 2/-1/-1->3->1 [4] 2/-1/-1->3->1 [5] 2/-1/-1->3->1 [6] 2/-1/-1->3->1 [7] 2/-1/-1->3->1 [8] 2/-1/-1->3->1 [9] 2/-1/-1->3->1 [10] 2/-1/-1->3->1 [11] 2/-1/-1->3->1 [12] 2/-1/-1->3->1 [13] 2/-1/-1->3->1 [14] 2/-1/-1->3->1 [15] 2/-1/-1->3->1 [16] 2/-1/-1->3->1 [17] 2/-1/-1->3->1 [18] 2/-1/-1->3->1 [19] 2/-1/-1->3->1 [20] 2/-1/-1->3->1 [21] 2/-1/-1->3->1 [22] 2/-1/-1->3->1 [23] 2/-1/-1->3->1
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 11/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 12/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Trees [0] -1/-1/-1->6->7 [1] -1/-1/-1->6->7 [2] -1/-1/-1->6->7 [3] -1/-1/-1->6->7 [4] -1/-1/-1->6->7 [5] -1/-1/-1->6->7 [6] -1/-1/-1->6->7 [7] -1/-1/-1->6->7 [8] -1/-1/-1->6->7 [9] -1/-1/-1->6->7 [10] -1/-1/-1->6->7 [11] -1/-1/-1->6->7 [12] -1/-1/-1->6->7 [13] -1/-1/-1->6->7 [14] -1/-1/-1->6->7 [15] -1/-1/-1->6->7 [16] -1/-1/-1->6->7 [17] -1/-1/-1->6->7 [18] -1/-1/-1->6->7 [19] -1/-1/-1->6->7 [20] -1/-1/-1->6->7 [21] -1/-1/-1->6->7 [22] -1/-1/-1->6->7 [23] -1/-1/-1->6->7
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 13/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 14/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Trees [0] 6/-1/-1->7->4 [1] 6/-1/-1->7->4 [2] 6/-1/-1->7->4 [3] 6/-1/-1->7->4 [4] 6/-1/-1->7->4 [5] 6/-1/-1->7->4 [6] 6/-1/-1->7->4 [7] 6/-1/-1->7->4 [8] 6/-1/-1->7->4 [9] 6/-1/-1->7->4 [10] 6/-1/-1->7->4 [11] 6/-1/-1->7->4 [12] 6/-1/-1->7->4 [13] 6/-1/-1->7->4 [14] 6/-1/-1->7->4 [15] 6/-1/-1->7->4 [16] 6/-1/-1->7->4 [17] 6/-1/-1->7->4 [18] 6/-1/-1->7->4 [19] 6/-1/-1->7->4 [20] 6/-1/-1->7->4 [21] 6/-1/-1->7->4 [22] 6/-1/-1->7->4 [23] 6/-1/-1->7->4
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 15/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 16/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Trees [0] 4/-1/-1->5->2 [1] 4/-1/-1->5->2 [2] 4/-1/-1->5->2 [3] 4/-1/-1->5->2 [4] 4/-1/-1->5->2 [5] 4/-1/-1->5->2 [6] 4/-1/-1->5->2 [7] 4/-1/-1->5->2 [8] 4/-1/-1->5->2 [9] 4/-1/-1->5->2 [10] 4/-1/-1->5->2 [11] 4/-1/-1->5->2 [12] 4/-1/-1->5->2 [13] 4/-1/-1->5->2 [14] 4/-1/-1->5->2 [15] 4/-1/-1->5->2 [16] 4/-1/-1->5->2 [17] 4/-1/-1->5->2 [18] 4/-1/-1->5->2 [19] 4/-1/-1->5->2 [20] 4/-1/-1->5->2 [21] 4/-1/-1->5->2 [22] 4/-1/-1->5->2 [23] 4/-1/-1->5->2
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Trees [0] 7/-1/-1->4->5 [1] 7/-1/-1->4->5 [2] 7/-1/-1->4->5 [3] 7/-1/-1->4->5 [4] 7/-1/-1->4->5 [5] 7/-1/-1->4->5 [6] 7/-1/-1->4->5 [7] 7/-1/-1->4->5 [8] 7/-1/-1->4->5 [9] 7/-1/-1->4->5 [10] 7/-1/-1->4->5 [11] 7/-1/-1->4->5 [12] 7/-1/-1->4->5 [13] 7/-1/-1->4->5 [14] 7/-1/-1->4->5 [15] 7/-1/-1->4->5 [16] 7/-1/-1->4->5 [17] 7/-1/-1->4->5 [18] 7/-1/-1->4->5 [19] 7/-1/-1->4->5 [20] 7/-1/-1->4->5 [21] 7/-1/-1->4->5 [22] 7/-1/-1->4->5 [23] 7/-1/-1->4->5
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 17/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 18/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 19/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 20/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 21/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 22/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 23/24 : 0 1 3 2 5 4 7 6
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [7] 1/-1/-1->0->-1 [8] 1/-1/-1->0->-1 [9] 1/-1/-1->0->-1 [10] 1/-1/-1->0->-1 [11] 1/-1/-1->0->-1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] 1/-1/-1->0->-1 [19] 1/-1/-1->0->-1 [20] 1/-1/-1->0->-1 [21] 1/-1/-1->0->-1 [22] 1/-1/-1->0->-1 [23] 1/-1/-1->0->-1
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO P2P Chunksize set to 524288
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:157:467 [0] NCCL INFO [Proxy Service] Device 1 CPU core 31
+dlcfzt9fuggqerul-master-0:162:468 [0] NCCL INFO [Proxy Service] Device 6 CPU core 71
+dlcfzt9fuggqerul-master-0:157:472 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 32
+dlcfzt9fuggqerul-master-0:161:470 [0] NCCL INFO [Proxy Service] Device 5 CPU core 69
+dlcfzt9fuggqerul-master-0:158:471 [0] NCCL INFO [Proxy Service] Device 2 CPU core 1
+dlcfzt9fuggqerul-master-0:159:469 [0] NCCL INFO [Proxy Service] Device 3 CPU core 9
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:159:473 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 12
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:162:476 [0] NCCL INFO [Proxy Service UDS] Device 6 CPU core 73
+dlcfzt9fuggqerul-master-0:158:477 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 2
+dlcfzt9fuggqerul-master-0:161:475 [0] NCCL INFO [Proxy Service UDS] Device 5 CPU core 72
+dlcfzt9fuggqerul-master-0:160:474 [0] NCCL INFO [Proxy Service] Device 4 CPU core 68
+dlcfzt9fuggqerul-master-0:160:478 [0] NCCL INFO [Proxy Service UDS] Device 4 CPU core 74
+dlcfzt9fuggqerul-master-0:156:480 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 34
+dlcfzt9fuggqerul-master-0:156:479 [0] NCCL INFO [Proxy Service] Device 0 CPU core 33
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+dlcfzt9fuggqerul-master-0:163:481 [0] NCCL INFO [Proxy Service] Device 7 CPU core 47
+dlcfzt9fuggqerul-master-0:163:482 [0] NCCL INFO [Proxy Service UDS] Device 7 CPU core 48
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO CC Off, workFifoBytes 1048576
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO ncclCommInitRankConfig comm 0xf17e260 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 9000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO ncclCommInitRankConfig comm 0xfedda60 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO ncclCommInitRankConfig comm 0xe19d000 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId 10000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO ncclCommInitRankConfig comm 0xe6d3550 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId 16000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 8 total 0.85 (kernels 0.12, alloc 0.18, bootstrap 0.05, allgathers 0.01, topo 0.29, graphs 0.00, connections 0.15, rest 0.05)
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 8 total 0.90 (kernels 0.10, alloc 0.05, bootstrap 0.25, allgathers 0.01, topo 0.29, graphs 0.00, connections 0.15, rest 0.05)
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO ncclCommInitRankConfig comm 0xe517070 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId a000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 8 total 0.85 (kernels 0.12, alloc 0.22, bootstrap 0.00, allgathers 0.01, topo 0.29, graphs 0.00, connections 0.15, rest 0.05)
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO ncclCommInitRankConfig comm 0xf36d6c0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId 17000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Init timings - ncclCommInitRankConfig: rank 6 nranks 8 total 0.85 (kernels 0.12, alloc 0.22, bootstrap 0.00, allgathers 0.01, topo 0.28, graphs 0.00, connections 0.15, rest 0.05)
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO ncclCommInitRankConfig comm 0xe5d5bb0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 4000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO ncclCommInitRankConfig comm 0xeaff1a0 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId 11000 commId 0xbf33d583e062317e - Init COMPLETE
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 8 total 0.85 (kernels 0.12, alloc 0.22, bootstrap 0.00, allgathers 0.01, topo 0.29, graphs 0.00, connections 0.13, rest 0.08)
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 8 total 0.85 (kernels 0.12, alloc 0.22, bootstrap 0.01, allgathers 0.01, topo 0.29, graphs 0.00, connections 0.15, rest 0.06)
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 8 total 0.85 (kernels 0.12, alloc 0.20, bootstrap 0.02, allgathers 0.01, topo 0.29, graphs 0.00, connections 0.16, rest 0.05)
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Init timings - ncclCommInitRankConfig: rank 5 nranks 8 total 0.85 (kernels 0.12, alloc 0.22, bootstrap 0.00, allgathers 0.01, topo 0.29, graphs 0.00, connections 0.15, rest 0.06)
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 00/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 00/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 01/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 00/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 01/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 02/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 01/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 02/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 03/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 02/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 03/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 04/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 03/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 04/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 05/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 04/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 05/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 06/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 05/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 06/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 07/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 06/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 07/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 08/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 07/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 08/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 09/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 08/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 09/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 10/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 09/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 10/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 11/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 10/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 11/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 12/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 11/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 12/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 13/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 12/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 13/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 14/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 13/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 14/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 15/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 14/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 15/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 16/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 15/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 16/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 17/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 16/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 17/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 18/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 17/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 18/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 19/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 18/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 19/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 20/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 19/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 20/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 21/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 20/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 21/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 22/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 21/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 22/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Channel 23/0 : 6[6] -> 0[0] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 22/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Channel 23/0 : 4[4] -> 7[7] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Channel 23/0 : 2[2] -> 5[5] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 00/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 00/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 00/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 01/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 01/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 01/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 02/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 02/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 02/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 03/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 03/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 03/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 04/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 04/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 04/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 05/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 05/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 05/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 06/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 06/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 06/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 07/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 07/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 07/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 08/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 08/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 08/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 09/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 09/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 09/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 10/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 10/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 10/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 11/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 11/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 11/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 12/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 12/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 12/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 13/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 13/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 13/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 14/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 14/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 14/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 15/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 15/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 15/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 16/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 16/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 16/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 17/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 17/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 17/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 18/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 18/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 18/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 19/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 19/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 19/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 20/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 20/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 20/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 21/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 21/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 21/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 22/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 22/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 22/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Channel 23/0 : 1[1] -> 3[3] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Channel 23/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Channel 23/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 02/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 03/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 04/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 05/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 06/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 07/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 08/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 09/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 10/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 11/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 12/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 13/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 14/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 15/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 16/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 17/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 18/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 19/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 20/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 21/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 22/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Channel 23/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+dlcfzt9fuggqerul-master-0:161:161 [5] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlcfzt9fuggqerul-master-0:163:163 [7] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlcfzt9fuggqerul-master-0:160:160 [4] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlcfzt9fuggqerul-master-0:162:162 [6] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlcfzt9fuggqerul-master-0:159:159 [3] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlcfzt9fuggqerul-master-0:156:156 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlcfzt9fuggqerul-master-0:157:157 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+dlcfzt9fuggqerul-master-0:158:158 [2] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+INFO 2026-06-25 06:52:43 ot_train.py:277 Creating policy
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+INFO 2026-06-25 06:54:22 ing_pi05.py:611 Enabled gradient checkpointing for PI05Pytorch model
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+✓ Loaded state dict from model.safetensors
+WARNING 2026-06-25 06:54:26 ng_pi05.py:1109 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.bias
+WARNING 2026-06-25 06:54:26 ng_pi05.py:1109 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.weight
+Remapped 812 state dict keys
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+Loading model from: /mnt/workspace/datf/weights/pi05_base
+✓ Loaded state dict from model.safetensors
+✓ Loaded state dict from model.safetensors✓ Loaded state dict from model.safetensors
+
+✓ Loaded state dict from model.safetensors
+✓ Loaded state dict from model.safetensors
+✓ Loaded state dict from model.safetensors✓ Loaded state dict from model.safetensors
+
+Remapped 812 state dict keysRemapped 812 state dict keys
+
+Remapped 812 state dict keys
+Remapped 812 state dict keys
+Remapped 812 state dict keys
+Remapped 812 state dict keys
+Remapped 812 state dict keys
+All keys loaded successfully!
+All keys loaded successfully!
+All keys loaded successfully!
+All keys loaded successfully!
+All keys loaded successfully!
+All keys loaded successfully!
+All keys loaded successfully!All keys loaded successfully!
+
+INFO 2026-06-25 06:54:36 ot_train.py:349 Creating optimizer and scheduler
+INFO 2026-06-25 06:54:36 ot_train.py:376 Output dir: outputs/train/2026-06-25/06-52-17_lerobot_pi05_fold_garments_bs16_float32
+INFO 2026-06-25 06:54:36 ot_train.py:383 cfg.steps=10000 (10K)
+INFO 2026-06-25 06:54:36 ot_train.py:384 dataset.num_frames=1364914 (1M)
+INFO 2026-06-25 06:54:36 ot_train.py:385 dataset.num_episodes=370
+INFO 2026-06-25 06:54:36 ot_train.py:388 Effective batch size: 16 x 8 = 128
+INFO 2026-06-25 06:54:36 ot_train.py:389 num_learnable_params=4143404816 (4B)
+INFO 2026-06-25 06:54:36 ot_train.py:390 num_total_params=4143404816 (4B)
+Training:   0%|          | 0/10000 [00:00<?, ?step/s]INFO 2026-06-25 06:54:39 ot_train.py:460 Start offline training on a fixed dataset, with effective batch size: 128
+Training:   0%|          | 1/10000 [00:28<78:42:27, 28.34s/step]INFO 2026-06-25 06:55:07 ot_train.py:495 step:1 smpl:128 ep:0 epch:0.00 loss:0.235 grdn:2.996 lr:1.0e-07 updt_s:14.979 data_s:13.353
+Training:   0%|          | 2/10000 [00:31<38:18:46, 13.80s/step]INFO 2026-06-25 06:55:11 ot_train.py:495 step:2 smpl:256 ep:0 epch:0.00 loss:0.194 grdn:3.739 lr:1.5e-07 updt_s:3.598 data_s:0.010
+Training:   0%|          | 3/10000 [00:34<24:22:57,  8.78s/step]INFO 2026-06-25 06:55:13 ot_train.py:495 step:3 smpl:384 ep:0 epch:0.00 loss:0.178 grdn:2.085 lr:2.0e-07 updt_s:2.797 data_s:0.009
+Training:   0%|          | 4/10000 [00:37<17:50:32,  6.43s/step]INFO 2026-06-25 06:55:16 ot_train.py:495 step:4 smpl:512 ep:0 epch:0.00 loss:0.242 grdn:2.793 lr:2.5e-07 updt_s:2.799 data_s:0.010
+Training:   0%|          | 5/10000 [00:40<14:14:32,  5.13s/step]INFO 2026-06-25 06:55:19 ot_train.py:495 step:5 smpl:640 ep:0 epch:0.00 loss:0.215 grdn:2.077 lr:3.0e-07 updt_s:2.816 data_s:0.009
+Training:   0%|          | 6/10000 [00:43<12:03:54,  4.35s/step]INFO 2026-06-25 06:55:22 ot_train.py:495 step:6 smpl:768 ep:0 epch:0.00 loss:0.236 grdn:2.157 lr:3.5e-07 updt_s:2.808 data_s:0.010
+Training:   0%|          | 7/10000 [00:46<10:40:51,  3.85s/step]INFO 2026-06-25 06:55:25 ot_train.py:495 step:7 smpl:896 ep:0 epch:0.00 loss:0.301 grdn:2.500 lr:4.0e-07 updt_s:2.805 data_s:0.011
+Training:   0%|          | 8/10000 [00:48<9:46:27,  3.52s/step] INFO 2026-06-25 06:55:28 ot_train.py:495 step:8 smpl:1K ep:0 epch:0.00 loss:0.211 grdn:2.727 lr:4.5e-07 updt_s:2.807 data_s:0.009
+Training:   0%|          | 9/10000 [00:51<9:11:02,  3.31s/step]INFO 2026-06-25 06:55:30 ot_train.py:495 step:9 smpl:1K ep:0 epch:0.00 loss:0.241 grdn:2.233 lr:5.0e-07 updt_s:2.822 data_s:0.014
+Training:   0%|          | 10/10000 [00:54<8:47:01,  3.17s/step]INFO 2026-06-25 06:55:33 ot_train.py:495 step:10 smpl:1K ep:0 epch:0.00 loss:0.220 grdn:2.023 lr:5.5e-07 updt_s:2.827 data_s:0.010
+Training:   0%|          | 11/10000 [00:57<8:29:08,  3.06s/step]INFO 2026-06-25 06:55:36 ot_train.py:495 step:11 smpl:1K ep:0 epch:0.00 loss:0.316 grdn:2.442 lr:6.0e-07 updt_s:2.801 data_s:0.008
+Training:   0%|          | 12/10000 [01:00<8:17:10,  2.99s/step]INFO 2026-06-25 06:55:39 ot_train.py:495 step:12 smpl:2K ep:0 epch:0.00 loss:0.219 grdn:2.210 lr:6.5e-07 updt_s:2.803 data_s:0.013
+Training:   0%|          | 13/10000 [01:03<8:09:37,  2.94s/step]INFO 2026-06-25 06:55:42 ot_train.py:495 step:13 smpl:2K ep:0 epch:0.00 loss:0.220 grdn:3.132 lr:7.0e-07 updt_s:2.821 data_s:0.010
+Training:   0%|          | 14/10000 [01:05<8:03:58,  2.91s/step]INFO 2026-06-25 06:55:45 ot_train.py:495 step:14 smpl:2K ep:0 epch:0.00 loss:0.216 grdn:2.460 lr:7.5e-07 updt_s:2.815 data_s:0.009
+Training:   0%|          | 15/10000 [01:08<8:00:42,  2.89s/step]INFO 2026-06-25 06:55:47 ot_train.py:495 step:15 smpl:2K ep:1 epch:0.00 loss:0.213 grdn:2.579 lr:8.0e-07 updt_s:2.820 data_s:0.008
+Training:   0%|          | 16/10000 [01:11<7:58:01,  2.87s/step]INFO 2026-06-25 06:55:50 ot_train.py:495 step:16 smpl:2K ep:1 epch:0.00 loss:0.207 grdn:2.327 lr:8.5e-07 updt_s:2.822 data_s:0.008
+Training:   0%|          | 17/10000 [01:14<8:04:04,  2.91s/step]INFO 2026-06-25 06:55:53 ot_train.py:495 step:17 smpl:2K ep:1 epch:0.00 loss:0.225 grdn:2.878 lr:9.0e-07 updt_s:2.981 data_s:0.007
+Training:   0%|          | 18/10000 [01:17<8:04:36,  2.91s/step]INFO 2026-06-25 06:55:56 ot_train.py:495 step:18 smpl:2K ep:1 epch:0.00 loss:0.326 grdn:2.745 lr:9.5e-07 updt_s:2.905 data_s:0.010
+Training:   0%|          | 19/10000 [01:20<8:11:39,  2.96s/step]INFO 2026-06-25 06:55:59 ot_train.py:495 step:19 smpl:2K ep:1 epch:0.00 loss:0.167 grdn:2.840 lr:1.0e-06 updt_s:3.038 data_s:0.010
+Training:   0%|          | 20/10000 [01:23<8:04:41,  2.91s/step]INFO 2026-06-25 06:56:02 ot_train.py:495 step:20 smpl:3K ep:1 epch:0.00 loss:0.229 grdn:2.730 lr:1.0e-06 updt_s:2.801 data_s:0.010
+Training:   0%|          | 21/10000 [01:26<8:01:14,  2.89s/step]INFO 2026-06-25 06:56:05 ot_train.py:495 step:21 smpl:3K ep:1 epch:0.00 loss:0.262 grdn:3.165 lr:1.1e-06 updt_s:2.828 data_s:0.011
+Training:   0%|          | 22/10000 [01:29<7:57:19,  2.87s/step]INFO 2026-06-25 06:56:08 ot_train.py:495 step:22 smpl:3K ep:1 epch:0.00 loss:0.269 grdn:3.320 lr:1.1e-06 updt_s:2.800 data_s:0.009
+Training:   0%|          | 23/10000 [01:31<7:54:56,  2.86s/step]INFO 2026-06-25 06:56:10 ot_train.py:495 step:23 smpl:3K ep:1 epch:0.00 loss:0.233 grdn:3.244 lr:1.2e-06 updt_s:2.806 data_s:0.012
+Training:   0%|          | 24/10000 [01:34<7:53:16,  2.85s/step]INFO 2026-06-25 06:56:13 ot_train.py:495 step:24 smpl:3K ep:1 epch:0.00 loss:0.208 grdn:2.962 lr:1.2e-06 updt_s:2.808 data_s:0.009
+Training:   0%|          | 25/10000 [01:37<7:52:20,  2.84s/step]INFO 2026-06-25 06:56:16 ot_train.py:495 step:25 smpl:3K ep:1 epch:0.00 loss:0.180 grdn:3.349 lr:1.3e-06 updt_s:2.814 data_s:0.008
+Training:   0%|          | 26/10000 [01:40<8:00:40,  2.89s/step]INFO 2026-06-25 06:56:19 ot_train.py:495 step:26 smpl:3K ep:1 epch:0.00 loss:0.137 grdn:2.095 lr:1.3e-06 updt_s:2.992 data_s:0.010
+Training:   0%|          | 27/10000 [01:43<8:07:16,  2.93s/step]INFO 2026-06-25 06:56:22 ot_train.py:495 step:27 smpl:3K ep:1 epch:0.00 loss:0.137 grdn:2.439 lr:1.4e-06 updt_s:3.009 data_s:0.010
+Training:   0%|          | 28/10000 [01:46<8:05:42,  2.92s/step]INFO 2026-06-25 06:56:25 ot_train.py:495 step:28 smpl:4K ep:1 epch:0.00 loss:0.144 grdn:1.893 lr:1.4e-06 updt_s:2.885 data_s:0.009
+Training:   0%|          | 29/10000 [01:49<8:00:25,  2.89s/step]INFO 2026-06-25 06:56:28 ot_train.py:495 step:29 smpl:4K ep:1 epch:0.00 loss:0.142 grdn:2.003 lr:1.5e-06 updt_s:2.802 data_s:0.010
+Training:   0%|          | 30/10000 [01:52<7:56:52,  2.87s/step]INFO 2026-06-25 06:56:31 ot_train.py:495 step:30 smpl:4K ep:1 epch:0.00 loss:0.136 grdn:1.648 lr:1.5e-06 updt_s:2.804 data_s:0.010
+Training:   0%|          | 31/10000 [01:54<7:54:07,  2.85s/step]INFO 2026-06-25 06:56:34 ot_train.py:495 step:31 smpl:4K ep:1 epch:0.00 loss:0.180 grdn:2.199 lr:1.6e-06 updt_s:2.800 data_s:0.010
+Training:   0%|          | 32/10000 [01:57<7:53:21,  2.85s/step]INFO 2026-06-25 06:56:36 ot_train.py:495 step:32 smpl:4K ep:1 epch:0.00 loss:0.123 grdn:1.725 lr:1.6e-06 updt_s:2.823 data_s:0.008
+Training:   0%|          | 33/10000 [02:00<7:51:33,  2.84s/step]INFO 2026-06-25 06:56:39 ot_train.py:495 step:33 smpl:4K ep:1 epch:0.00 loss:0.123 grdn:1.307 lr:1.7e-06 updt_s:2.799 data_s:0.008
+Training:   0%|          | 34/10000 [02:03<7:50:40,  2.83s/step]INFO 2026-06-25 06:56:42 ot_train.py:495 step:34 smpl:4K ep:1 epch:0.00 loss:0.105 grdn:1.873 lr:1.7e-06 updt_s:2.802 data_s:0.014
+Training:   0%|          | 35/10000 [02:06<7:59:43,  2.89s/step]INFO 2026-06-25 06:56:45 ot_train.py:495 step:35 smpl:4K ep:1 epch:0.00 loss:0.110 grdn:1.510 lr:1.8e-06 updt_s:2.999 data_s:0.012
+Training:   0%|          | 36/10000 [02:09<7:56:11,  2.87s/step]INFO 2026-06-25 06:56:48 ot_train.py:495 step:36 smpl:5K ep:1 epch:0.00 loss:0.099 grdn:0.418 lr:1.8e-06 updt_s:2.801 data_s:0.009
+Training:   0%|          | 37/10000 [02:12<7:54:20,  2.86s/step]INFO 2026-06-25 06:56:51 ot_train.py:495 step:37 smpl:5K ep:1 epch:0.00 loss:0.107 grdn:0.579 lr:1.9e-06 updt_s:2.816 data_s:0.009
+Training:   0%|          | 38/10000 [02:14<7:54:26,  2.86s/step]INFO 2026-06-25 06:56:54 ot_train.py:495 step:38 smpl:5K ep:1 epch:0.00 loss:0.095 grdn:0.492 lr:1.9e-06 updt_s:2.843 data_s:0.011
+Training:   0%|          | 39/10000 [02:17<7:53:01,  2.85s/step]INFO 2026-06-25 06:56:56 ot_train.py:495 step:39 smpl:5K ep:1 epch:0.00 loss:0.100 grdn:0.631 lr:2.0e-06 updt_s:2.815 data_s:0.008
+Training:   0%|          | 40/10000 [02:20<7:51:15,  2.84s/step]INFO 2026-06-25 06:56:59 ot_train.py:495 step:40 smpl:5K ep:1 epch:0.00 loss:0.103 grdn:0.492 lr:2.0e-06 updt_s:2.799 data_s:0.010
+Training:   0%|          | 41/10000 [02:23<7:50:05,  2.83s/step]INFO 2026-06-25 06:57:02 ot_train.py:495 step:41 smpl:5K ep:1 epch:0.00 loss:0.076 grdn:0.456 lr:2.1e-06 updt_s:2.801 data_s:0.010
+Training:   0%|          | 42/10000 [02:26<7:50:47,  2.84s/step]INFO 2026-06-25 06:57:05 ot_train.py:495 step:42 smpl:5K ep:1 epch:0.00 loss:0.102 grdn:0.710 lr:2.1e-06 updt_s:2.830 data_s:0.010
+Training:   0%|          | 43/10000 [02:28<7:49:31,  2.83s/step]INFO 2026-06-25 06:57:08 ot_train.py:495 step:43 smpl:6K ep:1 epch:0.00 loss:0.084 grdn:0.349 lr:2.2e-06 updt_s:2.798 data_s:0.008
+Training:   0%|          | 44/10000 [02:31<7:53:54,  2.86s/step]INFO 2026-06-25 06:57:11 ot_train.py:495 step:44 smpl:6K ep:2 epch:0.00 loss:0.096 grdn:0.397 lr:2.2e-06 updt_s:2.902 data_s:0.010
+Training:   0%|          | 45/10000 [02:34<7:53:33,  2.85s/step]INFO 2026-06-25 06:57:13 ot_train.py:495 step:45 smpl:6K ep:2 epch:0.00 loss:0.089 grdn:0.469 lr:2.3e-06 updt_s:2.835 data_s:0.009
+Training:   0%|          | 46/10000 [02:37<7:51:50,  2.84s/step]INFO 2026-06-25 06:57:16 ot_train.py:495 step:46 smpl:6K ep:2 epch:0.00 loss:0.073 grdn:0.394 lr:2.3e-06 updt_s:2.805 data_s:0.009
+Training:   0%|          | 47/10000 [02:40<7:50:55,  2.84s/step]INFO 2026-06-25 06:57:19 ot_train.py:495 step:47 smpl:6K ep:2 epch:0.00 loss:0.101 grdn:0.327 lr:2.4e-06 updt_s:2.806 data_s:0.015
+Training:   0%|          | 48/10000 [02:43<7:52:01,  2.85s/step]INFO 2026-06-25 06:57:22 ot_train.py:495 step:48 smpl:6K ep:2 epch:0.00 loss:0.079 grdn:0.463 lr:2.4e-06 updt_s:2.846 data_s:0.010
+Training:   0%|          | 49/10000 [02:46<7:51:17,  2.84s/step]INFO 2026-06-25 06:57:25 ot_train.py:495 step:49 smpl:6K ep:2 epch:0.00 loss:0.083 grdn:0.344 lr:2.5e-06 updt_s:2.815 data_s:0.010
+Training:   0%|          | 50/10000 [02:48<7:49:53,  2.83s/step]INFO 2026-06-25 06:57:28 ot_train.py:495 step:50 smpl:6K ep:2 epch:0.00 loss:0.075 grdn:0.368 lr:2.5e-06 updt_s:2.799 data_s:0.009
+Training:   1%|          | 51/10000 [02:51<7:49:02,  2.83s/step]INFO 2026-06-25 06:57:30 ot_train.py:495 step:51 smpl:7K ep:2 epch:0.00 loss:0.088 grdn:0.333 lr:2.6e-06 updt_s:2.801 data_s:0.010
+Training:   1%|          | 52/10000 [02:54<7:48:24,  2.83s/step]INFO 2026-06-25 06:57:33 ot_train.py:495 step:52 smpl:7K ep:2 epch:0.00 loss:0.073 grdn:0.260 lr:2.6e-06 updt_s:2.800 data_s:0.011
+Training:   1%|          | 53/10000 [02:57<7:56:53,  2.88s/step]INFO 2026-06-25 06:57:36 ot_train.py:495 step:53 smpl:7K ep:2 epch:0.00 loss:0.127 grdn:0.339 lr:2.7e-06 updt_s:2.980 data_s:0.010
+Training:   1%|          | 54/10000 [03:00<8:04:55,  2.93s/step]INFO 2026-06-25 06:57:39 ot_train.py:495 step:54 smpl:7K ep:2 epch:0.01 loss:0.072 grdn:0.321 lr:2.7e-06 updt_s:3.023 data_s:0.010
+Training:   1%|          | 55/10000 [03:03<7:59:29,  2.89s/step]INFO 2026-06-25 06:57:42 ot_train.py:495 step:55 smpl:7K ep:2 epch:0.01 loss:0.108 grdn:0.318 lr:2.8e-06 updt_s:2.801 data_s:0.010
+Training:   1%|          | 56/10000 [03:06<7:57:27,  2.88s/step]INFO 2026-06-25 06:57:45 ot_train.py:495 step:56 smpl:7K ep:2 epch:0.01 loss:0.084 grdn:0.276 lr:2.8e-06 updt_s:2.836 data_s:0.010
+Training:   1%|          | 57/10000 [03:09<7:54:07,  2.86s/step]INFO 2026-06-25 06:57:48 ot_train.py:495 step:57 smpl:7K ep:2 epch:0.01 loss:0.072 grdn:0.277 lr:2.9e-06 updt_s:2.799 data_s:0.009
+Training:   1%|          | 58/10000 [03:12<8:00:04,  2.90s/step]INFO 2026-06-25 06:57:51 ot_train.py:495 step:58 smpl:7K ep:2 epch:0.01 loss:0.103 grdn:0.246 lr:2.9e-06 updt_s:2.957 data_s:0.009
+Training:   1%|          | 59/10000 [03:14<7:55:52,  2.87s/step]INFO 2026-06-25 06:57:54 ot_train.py:495 step:59 smpl:8K ep:2 epch:0.01 loss:0.077 grdn:0.225 lr:3.0e-06 updt_s:2.798 data_s:0.010
+Training:   1%|          | 60/10000 [03:17<7:53:58,  2.86s/step]INFO 2026-06-25 06:57:56 ot_train.py:495 step:60 smpl:8K ep:2 epch:0.01 loss:0.084 grdn:0.223 lr:3.0e-06 updt_s:2.819 data_s:0.010
+Training:   1%|          | 61/10000 [03:20<7:52:39,  2.85s/step]INFO 2026-06-25 06:57:59 ot_train.py:495 step:61 smpl:8K ep:2 epch:0.01 loss:0.079 grdn:0.256 lr:3.1e-06 updt_s:2.818 data_s:0.010
+Training:   1%|          | 62/10000 [03:23<8:00:01,  2.90s/step]INFO 2026-06-25 06:58:02 ot_train.py:495 step:62 smpl:8K ep:2 epch:0.01 loss:0.081 grdn:0.212 lr:3.1e-06 updt_s:2.988 data_s:0.008
+Training:   1%|          | 63/10000 [03:26<7:56:52,  2.88s/step]INFO 2026-06-25 06:58:05 ot_train.py:495 step:63 smpl:8K ep:2 epch:0.01 loss:0.069 grdn:0.235 lr:3.2e-06 updt_s:2.819 data_s:0.011
+Training:   1%|          | 64/10000 [03:29<7:53:45,  2.86s/step]INFO 2026-06-25 06:58:08 ot_train.py:495 step:64 smpl:8K ep:2 epch:0.01 loss:0.093 grdn:0.233 lr:3.2e-06 updt_s:2.802 data_s:0.009
+Training:   1%|          | 65/10000 [03:32<7:52:22,  2.85s/step]INFO 2026-06-25 06:58:11 ot_train.py:495 step:65 smpl:8K ep:2 epch:0.01 loss:0.080 grdn:0.212 lr:3.3e-06 updt_s:2.815 data_s:0.012
+Training:   1%|          | 66/10000 [03:34<7:57:55,  2.89s/step]INFO 2026-06-25 06:58:14 ot_train.py:495 step:66 smpl:8K ep:2 epch:0.01 loss:0.089 grdn:0.308 lr:3.3e-06 updt_s:2.796 data_s:0.163
+Training:   1%|          | 67/10000 [03:37<7:54:21,  2.87s/step]INFO 2026-06-25 06:58:16 ot_train.py:495 step:67 smpl:9K ep:2 epch:0.01 loss:0.060 grdn:0.193 lr:3.4e-06 updt_s:2.800 data_s:0.009
+Training:   1%|          | 68/10000 [03:40<8:00:57,  2.91s/step]INFO 2026-06-25 06:58:19 ot_train.py:495 step:68 smpl:9K ep:2 epch:0.01 loss:0.088 grdn:0.178 lr:3.4e-06 updt_s:2.983 data_s:0.010
+Training:   1%|          | 69/10000 [03:43<7:56:25,  2.88s/step]INFO 2026-06-25 06:58:22 ot_train.py:495 step:69 smpl:9K ep:2 epch:0.01 loss:0.074 grdn:0.204 lr:3.5e-06 updt_s:2.798 data_s:0.011
+Training:   1%|          | 70/10000 [03:46<7:53:57,  2.86s/step]INFO 2026-06-25 06:58:25 ot_train.py:495 step:70 smpl:9K ep:2 epch:0.01 loss:0.063 grdn:0.182 lr:3.5e-06 updt_s:2.815 data_s:0.009
+Training:   1%|          | 71/10000 [03:49<7:56:28,  2.88s/step]INFO 2026-06-25 06:58:28 ot_train.py:495 step:71 smpl:9K ep:2 epch:0.01 loss:0.088 grdn:0.333 lr:3.6e-06 updt_s:2.899 data_s:0.010
+Training:   1%|          | 72/10000 [03:52<7:55:33,  2.87s/step]INFO 2026-06-25 06:58:31 ot_train.py:495 step:72 smpl:9K ep:2 epch:0.01 loss:0.045 grdn:0.167 lr:3.6e-06 updt_s:2.845 data_s:0.009
+Training:   1%|          | 73/10000 [03:55<7:52:43,  2.86s/step]INFO 2026-06-25 06:58:34 ot_train.py:495 step:73 smpl:9K ep:3 epch:0.01 loss:0.069 grdn:0.230 lr:3.7e-06 updt_s:2.802 data_s:0.010
+Training:   1%|          | 74/10000 [03:57<7:50:47,  2.85s/step]INFO 2026-06-25 06:58:37 ot_train.py:495 step:74 smpl:9K ep:3 epch:0.01 loss:0.076 grdn:0.231 lr:3.7e-06 updt_s:2.801 data_s:0.011
+Training:   1%|          | 75/10000 [04:00<7:49:18,  2.84s/step]INFO 2026-06-25 06:58:39 ot_train.py:495 step:75 smpl:10K ep:3 epch:0.01 loss:0.086 grdn:0.238 lr:3.8e-06 updt_s:2.801 data_s:0.009
+Training:   1%|          | 76/10000 [04:03<7:48:27,  2.83s/step]INFO 2026-06-25 06:58:42 ot_train.py:495 step:76 smpl:10K ep:3 epch:0.01 loss:0.080 grdn:0.203 lr:3.8e-06 updt_s:2.805 data_s:0.010
+Training:   1%|          | 77/10000 [04:06<7:51:45,  2.85s/step]INFO 2026-06-25 06:58:45 ot_train.py:495 step:77 smpl:10K ep:3 epch:0.01 loss:0.074 grdn:0.175 lr:3.9e-06 updt_s:2.884 data_s:0.010
+Training:   1%|          | 78/10000 [04:09<7:50:03,  2.84s/step]INFO 2026-06-25 06:58:48 ot_train.py:495 step:78 smpl:10K ep:3 epch:0.01 loss:0.045 grdn:0.193 lr:3.9e-06 updt_s:2.802 data_s:0.011
+Training:   1%|          | 79/10000 [04:12<7:48:39,  2.83s/step]INFO 2026-06-25 06:58:51 ot_train.py:495 step:79 smpl:10K ep:3 epch:0.01 loss:0.048 grdn:0.217 lr:4.0e-06 updt_s:2.800 data_s:0.009
+Training:   1%|          | 80/10000 [04:15<7:56:23,  2.88s/step]INFO 2026-06-25 06:58:54 ot_train.py:495 step:80 smpl:10K ep:3 epch:0.01 loss:0.068 grdn:0.197 lr:4.0e-06 updt_s:2.976 data_s:0.010
+Training:   1%|          | 81/10000 [04:18<8:01:14,  2.91s/step]INFO 2026-06-25 06:58:57 ot_train.py:495 step:81 smpl:10K ep:3 epch:0.01 loss:0.069 grdn:0.226 lr:4.1e-06 updt_s:2.964 data_s:0.009
+Training:   1%|          | 82/10000 [04:20<7:56:21,  2.88s/step]INFO 2026-06-25 06:58:59 ot_train.py:495 step:82 smpl:10K ep:3 epch:0.01 loss:0.076 grdn:0.246 lr:4.1e-06 updt_s:2.797 data_s:0.010
+Training:   1%|          | 83/10000 [04:23<7:52:53,  2.86s/step]INFO 2026-06-25 06:59:02 ot_train.py:495 step:83 smpl:11K ep:3 epch:0.01 loss:0.074 grdn:0.248 lr:4.2e-06 updt_s:2.796 data_s:0.010
+Training:   1%|          | 84/10000 [04:26<7:50:55,  2.85s/step]INFO 2026-06-25 06:59:05 ot_train.py:495 step:84 smpl:11K ep:3 epch:0.01 loss:0.070 grdn:0.260 lr:4.2e-06 updt_s:2.805 data_s:0.012
+Training:   1%|          | 85/10000 [04:29<7:49:11,  2.84s/step]INFO 2026-06-25 06:59:08 ot_train.py:495 step:85 smpl:11K ep:3 epch:0.01 loss:0.065 grdn:0.191 lr:4.3e-06 updt_s:2.798 data_s:0.011
+Training:   1%|          | 86/10000 [04:32<7:47:55,  2.83s/step]INFO 2026-06-25 06:59:11 ot_train.py:495 step:86 smpl:11K ep:3 epch:0.01 loss:0.070 grdn:0.167 lr:4.3e-06 updt_s:2.800 data_s:0.009
+Training:   1%|          | 87/10000 [04:34<7:49:24,  2.84s/step]INFO 2026-06-25 06:59:14 ot_train.py:495 step:87 smpl:11K ep:3 epch:0.01 loss:0.089 grdn:0.213 lr:4.4e-06 updt_s:2.847 data_s:0.010
+Training:   1%|          | 88/10000 [04:37<7:49:55,  2.84s/step]INFO 2026-06-25 06:59:16 ot_train.py:495 step:88 smpl:11K ep:3 epch:0.01 loss:0.071 grdn:0.194 lr:4.4e-06 updt_s:2.837 data_s:0.010
+Training:   1%|          | 89/10000 [04:40<7:58:42,  2.90s/step]INFO 2026-06-25 06:59:19 ot_train.py:495 step:89 smpl:11K ep:3 epch:0.01 loss:0.045 grdn:0.176 lr:4.5e-06 updt_s:3.008 data_s:0.008
+Training:   1%|          | 90/10000 [04:43<7:54:25,  2.87s/step]INFO 2026-06-25 06:59:22 ot_train.py:495 step:90 smpl:12K ep:3 epch:0.01 loss:0.081 grdn:0.235 lr:4.5e-06 updt_s:2.797 data_s:0.010
+Training:   1%|          | 91/10000 [04:46<7:52:19,  2.86s/step]INFO 2026-06-25 06:59:25 ot_train.py:495 step:91 smpl:12K ep:3 epch:0.01 loss:0.047 grdn:0.204 lr:4.6e-06 updt_s:2.816 data_s:0.009
+Training:   1%|          | 92/10000 [04:49<7:49:55,  2.85s/step]INFO 2026-06-25 06:59:28 ot_train.py:495 step:92 smpl:12K ep:3 epch:0.01 loss:0.088 grdn:0.239 lr:4.6e-06 updt_s:2.797 data_s:0.009
+Training:   1%|          | 93/10000 [04:52<7:48:27,  2.84s/step]INFO 2026-06-25 06:59:31 ot_train.py:495 step:93 smpl:12K ep:3 epch:0.01 loss:0.064 grdn:0.130 lr:4.7e-06 updt_s:2.799 data_s:0.012
+Training:   1%|          | 94/10000 [04:54<7:47:53,  2.83s/step]INFO 2026-06-25 06:59:34 ot_train.py:495 step:94 smpl:12K ep:3 epch:0.01 loss:0.054 grdn:0.231 lr:4.7e-06 updt_s:2.811 data_s:0.009

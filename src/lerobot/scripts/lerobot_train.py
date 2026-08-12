@@ -196,10 +196,16 @@ def train(cfg: TrainPipelineConfig, accelerator: "Accelerator | None" = None):
         # Accelerate auto-detects the device based on the available hardware and ignores the policy.device setting.
         # Force the device to be CPU when the active config's device is set to CPU (works for both policy and reward model training).
         force_cpu = cfg.trainable_config.device == "cpu"
+        # Only forward mixed_precision when explicitly set in the config; otherwise let accelerate
+        # read it from the launch flag / env so the previous behavior is preserved.
+        accelerator_kwargs: dict[str, Any] = {}
+        if cfg.mixed_precision is not None:
+            accelerator_kwargs["mixed_precision"] = cfg.mixed_precision
         accelerator = Accelerator(
             step_scheduler_with_optimizer=False,
             kwargs_handlers=[ddp_kwargs],
             cpu=force_cpu,
+            **accelerator_kwargs,
         )
 
     init_logging(accelerator=accelerator)

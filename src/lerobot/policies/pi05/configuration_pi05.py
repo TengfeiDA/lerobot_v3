@@ -93,6 +93,11 @@ class PI05Config(PreTrainedConfig):
     optimizer_eps: float = 1e-8
     optimizer_weight_decay: float = 0.01
     optimizer_grad_clip_norm: float = 1.0
+    # Forwarded to torch.optim.AdamW. Leave None to let PyTorch auto-select. Set foreach=False to
+    # avoid the multi_tensor_apply (foreach) kernel that can crash with
+    # "CUDA driver error: invalid argument" under expandable_segments / older CUDA drivers.
+    optimizer_foreach: bool | None = None
+    optimizer_fused: bool | None = None
 
     # Scheduler settings: see openpi `CosineDecaySchedule`
     # Note: These will auto-scale if --steps < scheduler_decay_steps
@@ -152,6 +157,8 @@ class PI05Config(PreTrainedConfig):
             eps=self.optimizer_eps,
             weight_decay=self.optimizer_weight_decay,
             grad_clip_norm=self.optimizer_grad_clip_norm,
+            foreach=self.optimizer_foreach,
+            fused=self.optimizer_fused,
         )
 
     def get_scheduler_preset(self):

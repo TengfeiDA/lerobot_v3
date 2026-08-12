@@ -1,0 +1,308 @@
+name: SiliconFlow-2026-All-Models
+version: 1.0.0
+schema: v1
+
+# 所有模型均为硅基流动API配置，无需额外修改
+models:
+  # 1. 智谱 GLM-5.2（长上下文/Agent 旗舰）
+  - name: GLM-5.2 (主力对话/Agent)
+    provider: openai
+    model: zai-org/GLM-5.2
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+      - apply
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 1000000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 2. Kimi K2.7-Code（代码专项/长程任务）
+  - name: Kimi-K2.7-Code (代码Agent)
+    provider: openai
+    model: moonshotai/Kimi-K2.7-Code
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 256000
+      maxTokens: 8192
+      temperature: 0.15
+
+  # 3. DeepSeek-V4-Pro（旗舰推理/代码理解）
+  - name: DeepSeek-V4-Pro (旗舰推理)
+    provider: openai
+    model: deepseek-ai/DeepSeek-V4-Pro
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+      - apply
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 1000000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 4. DeepSeek-V4-Flash（快速响应/日常补全）
+  - name: DeepSeek-V4-Flash (快速对话/补全)
+    provider: openai
+    model: deepseek-ai/DeepSeek-V4-Flash
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+      - autocomplete
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 1000000
+      maxTokens: 4096
+      temperature: 0.25
+
+  # 5. Kimi-K2.6（多模态/对话备选）
+  - name: Kimi-K2.6 (多模态对话)
+    provider: openai
+    model: Pro/moonshotai/Kimi-K2.6
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 256000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 6. 智谱 GLM-5.1（长文本备选）
+  - name: GLM-5.1 (长文本备选)
+    provider: openai
+    model: Pro/zai-org/GLM-5.1
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 200000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 7. Nex-N2-Pro（推理/Agent 备选）
+  - name: Nex-N2-Pro (推理/Agent 备选)
+    provider: openai
+    model: nex-agi/Nex-N2-Pro
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 200000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 8. MiniMax-M2.5（对话/代码）
+  - name: MiniMax-M2.5 (对话/代码)
+    provider: openai
+    model: MiniMaxAI/MiniMax-M2.5
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 200000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 9. MiniMax-M2.5 Pro（增强版对话/代码）
+  - name: MiniMax-M2.5 Pro (增强版对话/代码)
+    provider: openai
+    model: Pro/MiniMaxAI/MiniMax-M2.5
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 200000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 10. DeepSeek-V3.2（成熟代码模型）
+  - name: DeepSeek-V3.2 (成熟代码模型)
+    provider: openai
+    model: deepseek-ai/DeepSeek-V3.2
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 128000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 11. DeepSeek-V3.2 Pro（增强版成熟代码模型）
+  - name: DeepSeek-V3.2 Pro (增强版代码模型)
+    provider: openai
+    model: Pro/deepseek-ai/DeepSeek-V3.2
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+      - apply
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 128000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 12. DeepSeek-V3.1-Terminus（长文本旗舰）
+  - name: DeepSeek-V3.1-Terminus (长文本旗舰)
+    provider: openai
+    model: deepseek-ai/DeepSeek-V3.1-Terminus
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 160000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 13. DeepSeek-V3.1-Terminus Pro（增强版长文本旗舰）
+  - name: DeepSeek-V3.1-Terminus Pro (增强版长文本旗舰)
+    provider: openai
+    model: Pro/deepseek-ai/DeepSeek-V3.1-Terminus
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 160000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 14. Qwen3.6-35B-A3B（轻量代码旗舰）
+  - name: Qwen3.6-35B-A3B (轻量代码旗舰)
+    provider: openai
+    model: Qwen/Qwen3.6-35B-A3B
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+      - autocomplete
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 500000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 15. Qwen3.6-27B（轻量快速补全）
+  - name: Qwen3.6-27B (快速补全)
+    provider: openai
+    model: Qwen/Qwen3.6-27B
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - autocomplete
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 200000
+      maxTokens: 4096
+      temperature: 0.3
+
+  # 16. Qwen3.5-397B-A17B（超大规模多模态）
+  - name: Qwen3.5-397B-A17B (超大规模多模态)
+    provider: openai
+    model: Qwen/Qwen3.5-397B-A17B
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 500000
+      maxTokens: 8192
+      temperature: 0.2
+
+  # 17. Qwen3.5-122B-A10B（大规模对话/代码）
+  - name: Qwen3.5-122B-A10B (大规模对话/代码)
+    provider: openai
+    model: Qwen/Qwen3.5-122B-A10B
+    apiBase: https://api.siliconflow.cn/v1
+    apiKey: sk-umiyvwrmgcrzlkjssramkpmlksgutwnnmrcaftlhxvikvnuf
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 200000
+      maxTokens: 8192
+      temperature: 0.2
+
+# 核心Agent上下文能力（读代码/联网/读网址）
+context:
+  - provider: currentFile
+  - provider: code
+  - provider: file
+  - provider: codebase
+  - provider: url
+  - provider: web
+  - provider: terminal
+  - provider: diff
+
+# 代码库索引优化
+codebase:
+  excludeFiles:
+    - "node_modules/**"
+    - ".git/**"
+    - "venv/**"
+    - "__pycache__/**"
+    - "dist/**"
+    - "build/**"
+    - "*.pyc"

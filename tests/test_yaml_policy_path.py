@@ -232,6 +232,44 @@ def test_flatten_nested_with_bools():
     assert "--optimizer.lr=0.01" in args
 
 
+def test_flatten_list_values():
+    """Test that list values are JSON-serialized for draccus CLI overrides."""
+    d = {
+        "relative_exclude_joints": ["joint_7"],
+        "optimizer_betas": [0.9, 0.95],
+        "tags": [],
+    }
+    args = _flatten_to_cli_args(d)
+    assert '--relative_exclude_joints=["joint_7"]' in args
+    assert "--optimizer_betas=[0.9, 0.95]" in args
+    assert "--tags=[]" in args
+
+
+def test_yaml_overrides_include_list_fields():
+    """Test that list policy fields from YAML are captured as CLI-style overrides."""
+    config = {
+        "policy": {
+            "path": "lerobot/smolvla_base",
+            "use_relative_actions": True,
+            "relative_exclude_joints": ["joint_7"],
+        },
+    }
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
+        yaml.dump(config, f)
+        config_path = f.name
+
+    _config_path_args.clear()
+    _config_yaml_overrides.clear()
+    extract_path_fields_from_config(config_path, ["policy"])
+
+    overrides = get_yaml_overrides("policy")
+    assert any("use_relative_actions=true" in o for o in overrides)
+    assert any('relative_exclude_joints=["joint_7"]' in o for o in overrides)
+
+    _config_path_args.clear()
+    _config_yaml_overrides.clear()
+
+
 def test_extract_removes_field_with_siblings_and_no_type():
     """Regression: when policy.path has siblings but no type:, the entire policy
     block must still be removed from the cleaned config. Otherwise draccus tries

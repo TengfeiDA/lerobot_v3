@@ -1,0 +1,74 @@
+# pi05 expert-only finetune on 3 Anyverse fold_garments runs (pair s0/s1/s2 stats).
+# Dataset uses head / left_wrist / right_wrist; pi05_base expects base_0_rgb / *_wrist_0_rgb.
+
+rename_map:
+  observation.images.head: observation.images.base_0_rgb
+  observation.images.left_wrist: observation.images.left_wrist_0_rgb
+  observation.images.right_wrist: observation.images.right_wrist_0_rgb
+
+policy:
+  path: /mnt/workspace/datf/weights/pi05_base
+  push_to_hub: false
+  device: cuda
+  dtype: float32
+  compile_model: false
+  gradient_checkpointing: true
+  train_expert_only: false
+  use_relative_actions: true
+  tokenizer_max_length: 128
+  # Dim 7 & 14 (1-indexed): left/right gripper (left_joint_7.pos, right_joint_7.pos). Keep absolute, like OpenPI make_bool_mask(6, -1, 6, -1).
+  relative_exclude_joints:
+    - joint_7
+  optimizer_lr: 2.5e-5
+  optimizer_weight_decay: 1e-10
+  scheduler_warmup_steps: 500
+  scheduler_decay_steps: 10000
+  scheduler_decay_lr: 2.5e-6
+
+job_name: lerobot_pi05_fold_garments_bs8_float32
+steps: 10000
+save_freq: 5000
+log_freq: 1
+batch_size: 8
+num_workers: 8
+
+# fp32 master weights + bf16 autocast compute (matmul/conv in bf16 for speed/activation memory,
+# weights/grads/optimizer states stay fp32 for numerical stability).
+mixed_precision: bf16
+
+wandb:
+  enable: true
+  disable_artifact: true   # 只记 loss/曲线，不上传checkpoint
+
+dataset:
+  repo_id:
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260603_161424
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260603_170522
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260603_175648
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260604_101344
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260604_112108
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260604_133526
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260604_145059
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260604_161322
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260604_165840
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260604_180702
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260605_103221
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260605_111325
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260605_112427
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260605_150613
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260605_165303
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260605_182015
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260608_132917
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260608_155213
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260608_171106
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260608_180138
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260609_144234
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260609_153220
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260609_165058
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260609_174535
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260610_103023
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260610_134353
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260610_152011
+    - fold_garments.arxx5_bimanual.9.yanchangchun.20260610_160523
+  root: /mnt/oss_data/anyverse_human_data_record/arxx5_bimanual/fold_garments_v3
+  stats_path: /mnt/workspace/datf/lerobot/train_configs/fold_garments/pi05_fold_garments_test_0620_norm_stats.json
